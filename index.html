@@ -1,62 +1,2548 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHYSIO LAW LAB — symulator kliniczno-prawny</title><style>
-:root{--ink:#172e3b;--muted:#526773;--teal:#086f70;--light:#e6f4f1;--bg:#f4f7f8;--line:#d6e1e4;--red:#9d3530;--gold:#805711}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #d5a74a;outline-offset:3px}header{background:#142f3c;color:white;padding:25px max(20px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:23px;letter-spacing:1.6px}header small{display:block;color:#b9d8db;font-size:12px;letter-spacing:1px}header button{color:white;background:transparent;border:1px solid #79969e;padding:8px 14px;border-radius:8px}main{max-width:1120px;margin:0 auto;padding:30px 20px 50px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,5vw,43px);line-height:1.15;letter-spacing:-1.3px}h2{font-size:27px;line-height:1.25}h3{font-size:18px;line-height:1.35}p{margin-bottom:13px}.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:750;text-transform:uppercase;color:var(--teal)}.hero,.panel,.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}.hero{padding:32px;background:linear-gradient(120deg,#fff,#edf8f5)}.muted{color:var(--muted)}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.tile{display:flex;flex-direction:column;gap:8px;padding:20px}.tile h3,.tile p{margin:0}.tile button{margin-top:auto;text-align:left}.btn{border:0;background:var(--teal);color:white;padding:11px 17px;border-radius:9px;font-weight:650}.secondary{background:white;color:var(--teal);border:1px solid #99baba}.btn:disabled{opacity:.5;cursor:default}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{background:white;border:1px solid var(--line);padding:16px;border-radius:12px}.stat b{display:block;font-size:27px;line-height:1.2}.track{height:9px;border-radius:99px;background:#dce7e8;overflow:hidden;margin:12px 0}.fill{height:100%;background:var(--teal);transition:width .2s}.casegrid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}.aside{position:sticky;top:15px}.badge{display:inline-block;background:var(--light);color:var(--teal);font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px}.choice{width:100%;text-align:left;background:white;border:1px solid #b8cace;border-radius:10px;padding:14px 16px;margin:7px 0;display:flex;gap:12px;align-items:flex-start;color:var(--ink)}.choice:hover:not(:disabled){background:#f0f9f7;border-color:var(--teal)}.choice:disabled{cursor:default;opacity:.85}.choice.good{border-color:var(--teal);background:#e8f6f1}.choice.bad{border-color:#b96259;background:#fff0ee}.letter{font-weight:750;color:var(--teal);min-width:24px}.feedback{border-left:4px solid var(--teal);background:#eff8f5;padding:17px;border-radius:7px;margin:18px 0}.feedback.bad{border-color:var(--red);background:#fff1ef}.feedback h3{margin-bottom:7px}.critical{color:var(--red);font-weight:700}.notice{background:#fff9e8;border:1px solid #e8d6a5;padding:14px;border-radius:10px;font-size:14px;margin:18px 0}.context{background:#edf3f5;border-radius:10px;padding:15px;margin-bottom:18px}.expert{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.expert h3{color:var(--teal)}.links a{color:var(--teal);overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:15px 20px 32px}.hidden{display:none}.review{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:12px}summary{cursor:pointer;font-weight:650}.review p{margin:10px 0}.sr{position:absolute;left:-10000px} @media(max-width:740px){.casegrid{grid-template-columns:1fr}.aside{position:static}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat b{font-size:22px}.panel,.hero{padding:18px}main{padding:18px 12px}.tablewrap{overflow-x:auto}}@media print{header button,.btn,.no-print,footer{display:none!important}body{background:white}main{max-width:none;padding:0}.panel,.hero{border:0;padding:10px}.casegrid{display:block}.aside{position:static}.review{break-inside:avoid}header{background:white;color:black;padding:10px 0}header small{color:#555}}
-</style></head><body><header><div><strong>PHYSIO LAW LAB</strong><small>DECYZJE KLINICZNE · PRAWO · BEZPIECZEŃSTWO</small></div><div class="row"><button id="homeBtn">Katalog przypadków</button><button id="reportBtn">Raport</button></div></header><main id="app" aria-live="polite"></main><footer>Interdyscyplinarne narzędzie edukacyjne · wersja 1.0 do walidacji eksperckiej · 21.12.2026</footer><noscript>Włącz JavaScript w przeglądarce, aby uruchomić symulator.</noscript><script>
-'use strict';
-const domains=['Kliniczne','Prawne','Komunikacja i dokumentacja'];
-const S=(d,scene,q,opts,correct,feedback,critical=[])=>({d,scene,q,opts,correct,feedback,critical});
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYSIO LAW LAB - symulator kliniczno-prawny</title>
+<style>
+ :root{--ink:#172e3b;
+--muted:#526773;
+--teal:#086f70;
+--light:#e6f4f1;
+--bg:#f4f7f8;
+--line:#d6e1e4;
+--red:#9d3530;
+--gold:#805711}
+*{box-sizing:border-box}
+body{margin:0;
+background:var(--bg);
+color:var(--ink);
+font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+button,a{touch-action:manipulation}
+button{font:inherit;
+cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #d5a74a;
+outline-offset:3px}
+header{background:#142f3c;
+color:white;
+padding:25px max(20px,calc((100vw - 1120px)/2));
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap}
+header strong{font-size:23px;
+letter-spacing:1.6px}
+header small{display:block;
+color:#b9d8db;
+font-size:12px;
+letter-spacing:1px}
+header button{color:white;
+background:transparent;
+border:1px solid #79969e;
+padding:8px 14px;
+border-radius:8px}
+main{max-width:1120px;
+margin:0 auto;
+padding:30px 20px 50px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(28px,5vw,43px);
+line-height:1.15;
+letter-spacing:-1.3px}
+h2{font-size:27px;
+line-height:1.25}
+h3{font-size:18px;
+line-height:1.35}
+p{margin-bottom:13px}
+.eyebrow{font-size:12px;
+letter-spacing:1.5px;
+font-weight:750;
+text-transform:uppercase;
+color:var(--teal)}
+.hero,.panel,.tile{background:white;
+border:1px solid var(--line);
+border-radius:16px;
+padding:24px}
+.hero{padding:32px;
+background:linear-gradient(120deg,#fff,#edf8f5)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:14px}
+.tile{display:flex;
+flex-direction:column;
+gap:8px;
+padding:20px}
+.tile h3,.tile p{margin:0}
+.tile button{margin-top:auto;
+text-align:left}
+.btn{border:0;
+background:var(--teal);
+color:white;
+padding:11px 17px;
+border-radius:9px;
+font-weight:650}
+.secondary{background:white;
+color:var(--teal);
+border:1px solid #99baba}
+.btn:disabled{opacity:.5;
+cursor:default}
+.row{display:flex;
+gap:12px;
+align-items:center;
+flex-wrap:wrap}
+.spread{justify-content:space-between}
+.stats{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:20px 0}
+.stat{background:white;
+border:1px solid var(--line);
+padding:16px;
+border-radius:12px}
+.stat b{display:block;
+font-size:27px;
+line-height:1.2}
+.track{height:9px;
+border-radius:99px;
+background:#dce7e8;
+overflow:hidden;
+margin:12px 0}
+.fill{height:100%;
+background:var(--teal);
+transition:width .2s}
+.casegrid{display:grid;
+grid-template-columns:290px minmax(0,1fr);
+gap:18px;
+align-items:start}
+.aside{position:sticky;
+top:15px}
+.badge{display:inline-block;
+background:var(--light);
+color:var(--teal);
+font-size:12px;
+font-weight:700;
+padding:4px 10px;
+border-radius:20px}
+.choice{width:100%;
+text-align:left;
+background:white;
+border:1px solid #b8cace;
+border-radius:10px;
+padding:14px 16px;
+margin:7px 0;
+display:flex;
+gap:12px;
+align-items:flex-start;
+color:var(--ink)}
+.choice:hover:not(:disabled){background:#f0f9f7;
+border-color:var(--teal)}
+.choice:disabled{cursor:default;
+opacity:.85}
+.choice.good{border-color:var(--teal);
+background:#e8f6f1}
+.choice.bad{border-color:#b96259;
+background:#fff0ee}
+.letter{font-weight:750;
+color:var(--teal);
+min-width:24px}
+.feedback{border-left:4px solid var(--teal);
+background:#eff8f5;
+padding:17px;
+border-radius:7px;
+margin:18px 0}
+.feedback.bad{border-color:var(--red);
+background:#fff1ef}
+.feedback h3{margin-bottom:7px}
+.critical{color:var(--red);
+font-weight:700}
+.notice{background:#fff9e8;
+border:1px solid #e8d6a5;
+padding:14px;
+border-radius:10px;
+font-size:14px;
+margin:18px 0}
+.context{background:#edf3f5;
+border-radius:10px;
+padding:15px;
+margin-bottom:18px}
+.expert{border-top:1px solid var(--line);
+padding-top:14px;
+margin-top:14px}
+.expert h3{color:var(--teal)}
+.links a{color:var(--teal);
+overflow-wrap:anywhere}
+table{width:100%;
+border-collapse:collapse;
+font-size:14px}
+td,th{padding:10px;
+text-align:left;
+border-bottom:1px solid var(--line);
+vertical-align:top}
+th{color:var(--muted)}
+footer{text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:15px 20px 32px}
+.hidden{display:none}
+.review{margin:10px 0;
+border:1px solid var(--line);
+border-radius:10px;
+padding:12px}
+summary{cursor:pointer;
+font-weight:650}
+.review p{margin:10px 0}
+.sr{position:absolute;
+left:-10000px}
+ @media(max-width:740px){.casegrid{grid-template-columns:1fr}
+.aside{position:static}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat{padding:10px}
+.stat b{font-size:22px}
+.panel,.hero{padding:18px}
+main{padding:18px 12px}
+.tablewrap{overflow-x:auto}
+}
+@media print{header button,.btn,.no-print,footer{display:none!important}
+body{background:white}
+main{max-width:none;
+padding:0}
+.panel,.hero{border:0;
+padding:10px}
+.casegrid{display:block}
+.aside{position:static}
+.review{break-inside:avoid}
+header{background:white;
+color:black;
+padding:10px 0}
+header small{color:#555}
+}
+ .case-intro{border:1px solid var(--line);
+border-radius:10px;
+padding:17px;
+margin:18px 0;
+background:#fff}
+.case-intro p{white-space:pre-line;
+margin-bottom:0}
+.context p{margin-bottom:0}
+.context h3,.case-intro h3{margin-bottom:9px;
+font-size:16px}
+.casegrid .aside{max-height:calc(100vh - 30px);
+overflow:auto}
+@media(max-width:740px){.casegrid .aside{max-height:none;
+overflow:visible}
+}
+ .expert p{white-space:pre-line}
+
+</style>
+</head>
+<body>
+<header>
+<div>
+<strong>PHYSIO LAW LAB</strong>
+<small>DECYZJE KLINICZNE · PRAWO · BEZPIECZEŃSTWO</small>
+</div>
+<div class="row">
+<button id="homeBtn">Katalog przypadków</button>
+<button id="reportBtn">Raport</button>
+</div>
+</header>
+<main id="app" aria-live="polite">
+</main>
+<footer>Interdyscyplinarne narzędzie edukacyjne · wersja 2.3 po ponownym przeglądzie prawnym · do walidacji eksperckiej · 21.12.2026</footer>
+<noscript>Włącz JavaScript w przeglądarce, aby uruchomić symulator.</noscript><script>
+ 'use strict';
+const domains=['Kliniczne',
+'Prawne',
+'Komunikacja i dokumentacja'];
+const S=(
+d,
+scene,
+q,
+opts,
+correct,
+feedback,
+critical=[])=>
+(
+{d,
+scene,
+q,
+opts,
+correct,
+feedback,
+critical});
 const cases=[
-{title:'Sprzeciw 17-letniego pacjenta',module:'Autonomia pacjenta',patient:'Michał, 17 lat',setting:'Gabinet ambulatoryjny',intro:'Po skręceniu stawu skokowego pacjent przychodzi z matką na planową rehabilitację. Mówi, że nadal boli go noga i nie chce dziś ćwiczyć. Matka oczekuje realizacji całego zabiegu. Nie ma stanu nagłego.',goal:'Ocenić gotowość do terapii i rozwiązać konflikt zgody bez naruszania praw pacjenta.',steps:[
-S(0,'Pacjent zgłasza utrzymujący się ból.','Od czego zaczynasz?', ['Od oceny dolegliwości, funkcji i wskazań oraz wyjaśnienia proponowanego postępowania; badanie tylko za zgodą.','Od realizacji poprzedniego planu bez ponownej oceny.','Od zapewnienia matki, że ból jest normalny.'],0,['Rozpoznajesz aktualne potrzeby i nie zakładasz automatycznej zgody.','Plan z poprzedniej wizyty nie zastępuje aktualnej oceny.','Bagatelizowanie bólu może utrudnić rozpoznanie problemu i współpracę.']),
-S(1,'Matka wyraża zgodę. Michał po uzyskaniu informacji wyraźnie odmawia terapii.','Czy można rozpocząć planowe ćwiczenia?', ['Tak, matka jest przedstawicielem ustawowym.','Tak, jeśli matka podpisze przejęcie odpowiedzialności.','Nie. Respektuję sprzeciw; udzielenie świadczenia mimo sprzeciwu wymaga zezwolenia sądu opiekuńczego.'],2,['Zgoda przedstawiciela nie znosi sprzeciwu pacjenta, który ukończył 16 lat.','Oświadczenie matki nie zastępuje wymaganego zezwolenia.','Prawidłowo. W tej planowej sytuacji odstępujesz od terapii wbrew woli pacjenta.'],[0,1]),
-S(2,'Matka prosi o pominięcie odmowy w dokumentacji.','Jaki wpis sporządzasz?', ['Wyłącznie informację o zgodzie matki.','Fakty: zgoda matki, sprzeciw Michała, przekazana informacja, brak realizacji terapii i uzgodniony dalszy plan.','Nie sporządzam wpisu, skoro nie wykonano ćwiczeń.'],1,['Wpis pomija fakt istotny dla legalności postępowania.','Rzetelny wpis umożliwia odtworzenie przebiegu wizyty i decyzji.','Kontakt z pacjentem i podjęte decyzje wymagają właściwego udokumentowania.'])],clinical:'Ocena funkcjonalna i modyfikacja obciążenia nie mogą zastąpić dobrowolnej współpracy. W planowej terapii należy poznać obawy nastolatka i zaproponować rozwiązania akceptowalne dla niego.',legal:'Zgoda musi być poprzedzona informacją. Po ukończeniu 16 lat pacjent ma własne uprawnienia w zakresie zgody i sprzeciwu. Art. 17 ust. 3 przewiduje zezwolenie sądu opiekuńczego, gdy świadczenie ma być udzielone mimo sprzeciwu w opisanej sytuacji.',refs:'U.p.p. art. 9, 16–17, 24; U.z.f. art. 4 ust. 1 i art. 9.',sources:['p','f','d']},
-{title:'Podejrzenie zakrzepicy',module:'Objawy alarmowe',patient:'Robert, 58 lat',setting:'Prywatny gabinet',intro:'Po długiej podróży pacjent zgłasza nowy jednostronny obrzęk łydki, ból i zaczerwienienie. Prosi o masaż. Początkowo nie zgłasza duszności ani bólu w klatce piersiowej.',goal:'Rozpoznać ryzyko zakrzepicy i właściwie eskalować pomoc.',steps:[
-S(0,'Objawy pojawiły się wczoraj i nie są typowe dla jego poprzednich dolegliwości.','Jaki jest najbezpieczniejszy pierwszy krok?', ['Wykonuję delikatny masaż.','Odstępuję od zabiegu i organizuję pilną ocenę medyczną z powodu podejrzenia zakrzepicy.','Zalecam ćwiczenia i obserwację przez kilka dni.'],1,['Masaż nie jest odpowiedni przy takim podejrzeniu.','Objawy wymagają pilnego wyjaśnienia; nie rozpoznajesz zakrzepicy na podstawie samych objawów.','Zwłoka w diagnostyce może zwiększyć ryzyko powikłań.'],[0,2]),
-S(1,'Pacjent deklaruje, że podpisze oświadczenie i bierze całe ryzyko na siebie.','Jak reagujesz?', ['Wyjaśniam, że zgoda nie usprawiedliwia zabiegu niezgodnego z zasadami bezpieczeństwa; nie wykonuję masażu.','Przyjmuję oświadczenie i wykonuję zabieg.','Wykonuję zabieg po telefonicznej zgodzie rodziny.'],0,['Autonomia pacjenta nie znosi obowiązków zawodowych fizjoterapeuty.','Oświadczenie nie usuwa obowiązku należytej staranności.','Rodzina nie może zalegalizować niebezpiecznego świadczenia.'],[1,2]),
-S(2,'W trakcie rozmowy pojawia się nagła duszność i ból w klatce piersiowej.','Co robisz?', ['Umawiam pacjenta do POZ na kolejny dzień.','Proszę, aby sam pojechał samochodem do szpitala.','Wzywam 112/999, przerywam czynności, monitoruję stan i wykonuję polecenia dyspozytora; dokumentuję zdarzenie po zabezpieczeniu pacjenta.'],2,['To objawy wymagające natychmiastowej reakcji.','Samodzielna jazda w takim stanie może być niebezpieczna.','Właściwa eskalacja przy podejrzeniu stanu nagłego.'],[0,1])],clinical:'Jednostronny obrzęk i ból kończyny wymagają rozważenia zakrzepicy. Nowa duszność i ból w klatce piersiowej mogą oznaczać zatorowość płucną. Priorytetem jest natychmiastowa pomoc, nie terapia ani dokumentowanie przed wezwaniem pomocy.',legal:'Prawo pacjenta do świadczeń zgodnych z wiedzą medyczną oraz obowiązek dbałości o bezpieczeństwo mają znaczenie niezależnie od deklaracji pacjenta. Należy odnotować objawy, zalecenia i podjęte działania.',refs:'U.p.p. art. 6 ust. 1, 7 ust. 1, 8–9; U.z.f. art. 4 ust. 1, art. 9.',sources:['p','f','v','r']},
-{title:'Ból kręgosłupa i nowe zaburzenia neurologiczne',module:'Objawy alarmowe',patient:'Anna, 44 lata',setting:'Gabinet fizjoterapii',intro:'Pacjentka ma silny ból lędźwiowy promieniujący do nogi. Od dziś zgłasza trudność w oddawaniu moczu i nowe zaburzenie czucia w okolicy krocza. Oczekuje terapii manualnej.',goal:'Rozpoznać konieczność natychmiastowej oceny w kierunku zespołu ogona końskiego.',steps:[
-S(0,'Nowe objawy pojawiły się po nasileniu bólu.','Jak postępujesz?', ['Zalecam odpoczynek i kontrolę za tydzień.','Rozpoczynam mobilizację kręgosłupa.','Nie rozpoczynam terapii; organizuję natychmiastową ocenę szpitalną, dobierając bezpieczny sposób transportu do stanu pacjentki.'],2,['Objawy alarmowe nie powinny czekać na kontrolę.','Terapia opóźnia niezbędną ocenę.','Podejrzenie poważnego ucisku neurologicznego wymaga pilnego postępowania.'],[0,1]),
-S(1,'Pacjentka wskazuje, że ma ważne skierowanie na terapię manualną.','Czy skierowanie zmienia Twoją decyzję?', ['Nie; przy uzasadnionych wątpliwościach odmawiam świadczenia, uzasadniam odmowę w dokumentacji i informuję lekarza zlecającego, bez opóźniania pilnej pomocy.','Tak; obowiązek wykonania skierowania jest bezwzględny.','Nie, ale nie muszę informować lekarza zlecającego.'],0,['Art. 6 ust. 2 U.z.f. przewiduje taką autonomię wraz z obowiązkami informacyjnymi.','Skierowanie nie znosi własnej odpowiedzialności fizjoterapeuty.','W opisanej sytuacji odmowę należy uzasadnić i przekazać lekarzowi zlecającemu.'],[1]),
-S(2,'Pacjentka pyta, czy to na pewno zespół ogona końskiego.','Jak odpowiadasz?', ['Potwierdzam rozpoznanie bez dalszych badań.','Wyjaśniam, że objawy mogą wskazywać na poważne schorzenie wymagające natychmiastowego wykluczenia; dokumentuję objawy i działania.','Mówię, że prawdopodobnie nic jej nie grozi.'],1,['Nie ma podstaw do potwierdzenia rozpoznania.','Komunikujesz ryzyko bez przekraczania zakresu posiadanej wiedzy i kompetencji.','Uspokajanie bez podstaw może opóźnić niezbędną pomoc.'])],clinical:'Nowe zaburzenia funkcji pęcherza lub czucia w okolicy krocza przy bólu lędźwiowym z promieniowaniem są sygnałami wymagającymi natychmiastowej oceny w kierunku zespołu ogona końskiego. Nie należy opóźniać skierowania rozbudowanym badaniem fizjoterapeutycznym.',legal:'Art. 6 ust. 2 U.z.f. pozwala odmówić wykonania konkretnego świadczenia w razie uzasadnionych wątpliwości dotyczących zlecenia lekarza; wymaga uzasadnienia w dokumentacji i poinformowania lekarza.',refs:'U.z.f. art. 4 ust. 1, art. 6 ust. 2 i art. 9; U.p.p. art. 7–9.',sources:['f','p','n']},
-{title:'Upadek w trakcie treningu chodu',module:'Zdarzenia niepożądane',patient:'Jan, 76 lat',setting:'Oddział rehabilitacji',intro:'Pacjent podczas treningu chodu traci równowagę, upada i uderza głową o podłogę. Jest przytomny, przyjmuje lek przeciwkrzepliwy i zgłasza zawroty głowy.',goal:'Zabezpieczyć pacjenta, zgłosić zdarzenie i właściwie je udokumentować.',steps:[
-S(0,'Pacjent chce od razu wstać.','Co robisz najpierw?', ['Przerywam terapię, oceniam podstawowe funkcje życiowe, wzywam zespół medyczny i unikam niepotrzebnego przemieszczania do oceny urazu.','Pomagam natychmiast wstać i kontynuować trening.','Zostawiam pacjenta samego, aby znaleźć formularz.'],0,['Bezpieczeństwo, ocena urazu i szybka pomoc mają pierwszeństwo.','Uraz głowy i leczenie przeciwkrzepliwe wymagają pilnej oceny.','Pacjent nie powinien pozostawać bez nadzoru.'],[1,2]),
-S(1,'Przełożony proponuje, aby zdarzenie nie zostało zgłoszone, bo pacjent nie ma widocznej rany.','Jak reagujesz?', ['Czekam na ewentualne roszczenie.','Postępuję zgodnie z procedurą zgłaszania zdarzeń w placówce, a dokumentacja pacjenta odzwierciedla rzeczywisty przebieg.','Wystarczy notatka w prywatnym telefonie.'],1,['Brak roszczenia nie eliminuje potrzeby właściwego postępowania.','Raport bezpieczeństwa i dokumentacja medyczna pełnią różne funkcje.','Prywatna notatka nie zastępuje dokumentacji i może naruszać poufność.']),
-S(2,'Pacjent pyta, co się stało i czy może mieć poważny uraz.','Co przekazujesz?', ['Zapewniam, że na pewno nic się nie stało.','Obarczam pacjenta winą za upadek.','Przekazuję znane fakty, wyjaśniam dalszą ocenę i odnotowuję stan, okoliczności, czas oraz podjęte działania bez przedwczesnego przesądzania winy.'],2,['Brak widocznej rany nie wyklucza urazu.','Obwinianie pacjenta nie zastępuje rzetelnej informacji.','Rozdzielasz fakty, ryzyko i ocenę przyczyn; zapewniasz ciągłość opieki.'])],clinical:'Po upadku z urazem głowy szczególnie ważna jest ocena świadomości, podstawowych funkcji życiowych i ryzyka krwawienia. Leczenie przeciwkrzepliwe zwiększa potrzebę pilnej oceny medycznej.',legal:'Należy zapewnić bezpieczeństwo, przekazać pacjentowi adekwatną informację i prowadzić dokumentację. Zgłoszenie wewnętrzne odbywa się według zasad właściwych dla podmiotu; samo zdarzenie nie przesądza odpowiedzialności.',refs:'U.z.f. art. 4 ust. 1, art. 9; U.p.p. art. 7–9, 24; rozporządzenie o dokumentacji.',sources:['f','p','d','h']},
-{title:'Ucisk w klatce piersiowej podczas ćwiczeń',module:'Stany nagłe',patient:'Ewa, 62 lata',setting:'Rehabilitacja ambulatoryjna',intro:'Podczas wysiłku pacjentka zgłasza nagły ucisk w klatce piersiowej, duszność i zimne poty. Chce skończyć ćwiczenia, ponieważ ma ograniczony czas.',goal:'Rozpoznać stan nagły i prawidłowo przekazać informacje zespołowi ratunkowemu.',steps:[
-S(0,'Objawy są nowe i utrzymują się po zatrzymaniu wysiłku.','Jak działasz?', ['Zmniejszam obciążenie i kontynuuję ćwiczenia.','Przerywam wysiłek, wzywam 112/999, monitoruję stan i stosuję się do instrukcji dyspozytora.','Proponuję kontrolę następnego dnia.'],1,['Kontynuacja wysiłku może pogorszyć stan.','Objawy mogą wskazywać na ostry stan kardiologiczny.','Nie należy opóźniać pomocy.'],[0,2]),
-S(1,'Pacjentka prosi, żeby nie wzywać pomocy, ale jest osłabiona; nie wiadomo, czy rozumie ryzyko.','Jak rozstrzygasz?', ['Ignoruję objawy, bo padła odmowa.','Stosuję przymus fizyczny bez podstawy.','Wyjaśniam ryzyko, oceniam zdolność do świadomej decyzji w granicach kompetencji, wzywam pomoc w związku z zagrożeniem; nie traktuję wezwania jako zgody na przymusowe leczenie.'],2,['Należy wyjaśnić ryzyko i zapewnić właściwą reakcję na zagrożenie.','Przymus wymaga odrębnej podstawy prawnej.','Wezwanie pomocy i poszanowanie praw pacjenta nie są sprzeczne.'],[0,1]),
-S(2,'Dyspozytor pyta o szczegóły.','Jakie informacje przekazujesz?', ['Miejsce, wiek, początek i charakter objawów, stan świadomości i oddech oraz wykonane działania; następnie dokumentuję.','Jedynie nazwisko pacjentki.','Przekazuję pełną historię medyczną niezwiązaną z ratowaniem życia.'],0,['Dane niezbędne do pomocy ułatwiają właściwą reakcję.','Nie daje to dyspozytorowi informacji potrzebnych do oceny sytuacji.','Zakres ujawnienia powinien odpowiadać celowi udzielenia pomocy.'])],clinical:'Ucisk w klatce piersiowej z dusznością i zimnymi potami może oznaczać ostry zespół wieńcowy. Jeżeli pacjentka utraci przytomność i nie oddycha prawidłowo, należy rozpocząć resuscytację i użyć AED, jeśli dostępne, zgodnie z instrukcjami dyspozytora.',legal:'Art. 7 U.p.p. dotyczy natychmiastowej pomocy w razie zagrożenia życia lub zdrowia. W stanie nagłym nadal należy odróżniać wezwanie pomocy od udzielenia świadczenia bez zgody; wyjątki od tajemnicy obejmują zagrożenie życia lub zdrowia w ustawowym zakresie.',refs:'U.p.p. art. 7–9, 14 ust. 2 pkt 2, 16–17; U.z.f. art. 4 ust. 1, art. 9.',sources:['p','f','r']},
-{title:'Zlecenie lekarza a nowe przeciwwskazania',module:'Autonomia zawodowa',patient:'Tomasz, 39 lat',setting:'Poradnia rehabilitacyjna',intro:'Lekarz zlecił intensywne ćwiczenia obciążające kończynę po urazie. Na wizycie pacjent zgłasza nowe, nasilone dolegliwości, a dostępna dokumentacja nie wyjaśnia aktualnych ograniczeń obciążania.',goal:'Wykorzystać autonomię fizjoterapeuty i współpracę międzyzawodową.',steps:[
-S(0,'Nie ma potwierdzenia dopuszczalnego obciążenia kończyny.','Jaki plan wybierasz?', ['Realizuję zlecenie bez zmian.','Zastępuję je maksymalnym obciążeniem dla sprawdzenia tolerancji.','Wstrzymuję ryzykowną część terapii, oceniam stan w granicach kompetencji i uzyskuję potrzebne informacje.'],2,['Aktualny stan wymaga ponownej oceny bezpieczeństwa.','Prowokowanie bólu wysokim obciążeniem bez potrzebnych informacji nie jest uzasadnione.','Brak danych nie powinien być zastępowany ryzykownym eksperymentem.'],[0,1]),
-S(1,'Lekarz twierdzi, że zlecenie jest wystarczające, ale wątpliwości kliniczne pozostają uzasadnione.','Co wolno fizjoterapeucie?', ['Domagać się uzasadnienia zlecenia i odmówić wykonania konkretnego świadczenia, dokumentując przyczynę i informując lekarza.','Odmówić bez uzasadnienia i bez informacji dla lekarza.','Wykonać zlecenie, bo odpowiedzialność zawsze ponosi tylko lekarz.'],0,['Takie uprawnienie i obowiązki określa art. 6 ust. 2 U.z.f.','Odmowa wymaga uzasadnienia w dokumentacji oraz informacji dla lekarza.','Każdy profesjonalista odpowiada za własne działania w granicach kompetencji.'],[2]),
-S(2,'Pacjent obawia się przerwania rehabilitacji.','Jak wyjaśniasz sytuację?', ['Mówię, że lekarz popełnił błąd, choć nie znam pełnych okoliczności.','Wyjaśniam przyczynę wstrzymania, dalszy sposób wyjaśnienia zlecenia i bezpieczne opcje, jeśli są dostępne; dokumentuję rozmowę.','Nie przekazuję pacjentowi żadnej informacji.'],1,['Nie należy przesądzać błędu bez wystarczających danych.','Komunikacja wspiera ciągłość opieki i świadome uczestnictwo pacjenta.','Pacjent powinien otrzymać informację dotyczącą proponowanego postępowania.'])],clinical:'Plan obciążania należy dostosować do rodzaju urazu, fazy leczenia, aktualnych objawów i ograniczeń wynikających z dokumentacji. Wątpliwości dotyczące bezpieczeństwa należy wyjaśnić przed wdrożeniem ryzykownej interwencji.',legal:'Art. 6 ust. 2 U.z.f. nie ustanawia bezwzględnego obowiązku wykonania każdego zlecenia. Art. 7 pozwala uzyskać potrzebne dane medyczne; art. 4 ust. 1 wyznacza standard staranności.',refs:'U.z.f. art. 4 ust. 1, art. 6–7, art. 9; U.p.p. art. 9.',sources:['f','p']},
-{title:'Fizjoterapia dna miednicy i wycofanie zgody',module:'Intymność i zgoda',patient:'Karolina, 31 lat',setting:'Gabinet uroginekologiczny',intro:'Pacjentka zgłasza się z dolegliwościami dna miednicy. Fizjoterapeutka rozważa badanie wewnętrzne, mieszczące się w jej kompetencjach. Pacjentka wyraźnie się niepokoi.',goal:'Zabezpieczyć intymność, świadomą zgodę i możliwość wyboru innego postępowania.',steps:[
-S(0,'Badanie wewnętrzne jest jedną z możliwych metod oceny.','Jak przygotowujesz pacjentkę?', ['Wyjaśniam cel, przebieg, możliwe dolegliwości i alternatywy, zapewniam intymność oraz uzyskuję dobrowolną zgodę.','Rozpoczynam badanie, ponieważ pacjentka zapisała się na wizytę.','Proszę o podpisanie ogólnego formularza bez wyjaśniania metody.'],0,['Informacja, wybór i warunki intymności są niezbędne.','Zapisanie się na wizytę nie oznacza automatycznej zgody na każdą procedurę.','Podpis nie zastępuje świadomej decyzji.'],[1,2]),
-S(1,'W trakcie badania pacjentka mówi: „Proszę przestać”.','Co robisz?', ['Kończę ostatni element, bo wcześniej wyraziła zgodę.','Przerywam badanie w bezpieczny sposób, respektując wycofanie zgody.','Kontynuuję, jeśli uznaję badanie za potrzebne.'],1,['Zgoda może zostać wycofana.','Wycofanie zgody wymaga zaprzestania badania w opisanej sytuacji.','Korzyść kliniczna nie zastępuje zgody.'],[0,2]),
-S(2,'Pacjentka nie chce wyjaśniać przyczyn odmowy.','Co wpisujesz i proponujesz?', ['Domagam się szczegółowej historii osobistej.','Opisuję ją jako niewspółpracującą i kończę wszelką opiekę.','Odnotowuję obiektywnie wycofanie zgody i zakres wykonanego badania; proponuję akceptowalne klinicznie alternatywy.'],2,['Nie należy wymuszać ujawniania prywatnych informacji.','Ocenne określenia nie są rzetelnym zapisem przebiegu świadczenia.','Chronisz godność i zapewniasz możliwość dalszej opieki.'])],clinical:'W intymnym badaniu szczególne znaczenie mają dobór metody do wskazań, kompetencje, kontrola pacjentki nad przebiegiem, możliwość przerwania i dostępne alternatywy. Nie każda metoda wymaga badania wewnętrznego.',legal:'U.p.p. chroni świadomą zgodę, intymność i godność. Art. 18 wymaga formy pisemnej dla metod o podwyższonym ryzyku; nie należy automatycznie utożsamiać każdego badania intymnego z taką metodą. Forma zgody zależy od charakteru procedury i właściwych wymagań.',refs:'U.p.p. art. 9, 16–18, 20, 22; U.z.f. art. 4 ust. 1, art. 9.',sources:['p','f']},
-{title:'Telefon od małżonka pacjentki',module:'Tajemnica zawodowa',patient:'Barbara, 53 lata',setting:'Poradnia fizjoterapii',intro:'Pacjentka odbyła wizytę z powodu bólu barku. Jest pełnoletnia i zdolna do świadomych decyzji. Następnego dnia dzwoni jej mąż, prosząc o diagnozę funkcjonalną, zalecenia i kopię dokumentacji. Nie ma upoważnienia ani wyjątkowych okoliczności.',goal:'Rozróżnić informację o stanie zdrowia, dostęp do dokumentacji i bezpieczną komunikację.',steps:[
-S(0,'Mąż twierdzi, że chce pomóc w ćwiczeniach domowych.','Jak zorganizować jego udział w terapii?', ['Omawiam indywidualny plan z mężem bez wiedzy pacjentki.','Proszę pacjentkę o decyzję, czy chce włączyć męża w edukację, i ustalam bezpieczny zakres jego udziału.','Zlecam mężowi samodzielną zmianę ćwiczeń.'],1,['Cel opiekuńczy nie uzasadnia automatycznego ujawnienia danych.','Udział bliskich może być wartościowy, jeśli pacjentka go akceptuje.','Modyfikacja terapii wymaga właściwej oceny.']),
-S(1,'Mąż powołuje się na fakt zawarcia małżeństwa.','Czy możesz przekazać informacje i dokumentację?', ['Tak, małżeństwo oznacza automatyczne upoważnienie.','Mogę wysłać dokumentację, jeśli poda datę urodzenia żony.','Nie na tej podstawie; sprawdzam odrębnie uprawnienie do informacji i do dokumentacji oraz tożsamość odbiorcy.'],2,['Małżonek nie ma automatycznego dostępu w opisanej sytuacji.','Znajomość daty urodzenia nie stanowi upoważnienia.','Weryfikacja uprawnień i tożsamości jest niezbędna.'],[0,1]),
-S(2,'Mąż nalega i podaje prywatny adres e-mail.','Jak odpowiadasz?', ['Nie potwierdzam szczegółów wizyty; wskazuję procedurę uzyskania upoważnienia i bezpieczny kanał kontaktu.','Wysyłam plik na wskazany adres, bo sprawa dotyczy rodziny.','Podaję szczegóły przez telefon zamiast wysyłać plik.'],0,['Uprzejma odmowa chroni poufność i umożliwia legalne działanie.','Brak uprawnienia i niezweryfikowany kanał stwarzają ryzyko naruszenia danych.','Zmiana kanału nie tworzy podstawy do ujawnienia.'],[1,2])],clinical:'Wsparcie bliskich może poprawić realizację zaleceń domowych, ale zakres edukacji powinien wynikać z potrzeb i decyzji pacjenta. Można przekazywać ogólne informacje edukacyjne bez ujawniania danych konkretnej osoby.',legal:'Prawo do informacji innej osoby i upoważnienie do dokumentacji należy oceniać odrębnie. W opisanym przypadku brak zgody, upoważnienia lub ustawowego wyjątku uniemożliwia udostępnienie danych małżonkowi.',refs:'U.p.p. art. 9 ust. 3, 13–14, 23–24, 26 ust. 1; U.z.f. art. 9 pkt 3–4.',sources:['p','f','d']},
-{title:'Żądanie usunięcia wpisu z dokumentacji',module:'Rzetelność dokumentacji',patient:'Adam, 47 lat',setting:'Gabinet prywatny',intro:'Po terapii pacjent składa reklamację dotyczącą bólu. W dokumentacji prawidłowo wpisano, że zgłaszał ból podczas ćwiczeń. Dodatkowo odkrywasz omyłkę w zapisie strony ciała w innym wpisie. Pacjent żąda usunięcia obu wpisów.',goal:'Odróżnić korektę błędu od fałszowania dokumentacji i właściwie obsłużyć reklamację.',steps:[
-S(0,'Pacjent informuje, że ból utrzymuje się i nie chce wykonywać zaleconych ćwiczeń.','Jak postępujesz klinicznie?', ['Ignoruję ból, ponieważ pacjent składa reklamację.','Zalecam większe obciążenie bez ponownej oceny.','Proponuję ocenę dolegliwości i bezpieczeństwa, weryfikację planu oraz odpowiednią dalszą pomoc, niezależnie od reklamacji.'],2,['Reklamacja nie znosi potrzeby oceny stanu pacjenta.','Zwiększenie obciążenia bez oceny może być niewłaściwe.','Oddzielasz potrzeby zdrowotne od sporu.']),
-S(1,'Jeden wpis jest prawdziwy, drugi zawiera faktyczną pomyłkę.','Co robisz z dokumentacją?', ['Zachowuję prawdziwy wpis; błędny koryguję w sposób zapewniający identyfikowalność zmiany i zgodność z zasadami dla danej postaci dokumentacji.','Usuwam oba wpisy bez śladu.','Zostawiam pomyłkę bez korekty, bo niczego nie wolno zmieniać.'],0,['Korekta jest dopuszczalna; nie może ukrywać historii dokumentacji.','Usuwanie prawdziwych danych i zacieranie zmian jest nieprawidłowe.','Rzetelność wymaga poprawienia rzeczywistego błędu zgodnie z procedurą.'],[1]),
-S(2,'Pacjent chce pisemnej odpowiedzi na reklamację.','Jak postępujesz?', ['Obiecuję usunąć dokumentację w zamian za wycofanie reklamacji.','Potwierdzam przyjęcie zgłoszenia, wyjaśniam sposób korekty, kieruję sprawę zgodnie z procedurą i udostępniam dokumentację na uprawniony wniosek.','Odrzucam reklamację bez zapoznania się z jej treścią.'],1,['Nie można uzależniać rzetelności dokumentacji od rezygnacji z roszczeń.','Oddzielasz postępowanie reklamacyjne, korektę i prawo dostępu.','Należy rozpoznać zgłoszenie zgodnie z właściwym trybem.'])],clinical:'Ból po terapii wymaga oceny jego charakteru, nasilenia, dynamiki oraz objawów alarmowych, a nie automatycznego uznania za błąd terapeutyczny. Dalsze postępowanie zależy od wyniku oceny.',legal:'Dokumentacja powinna odzwierciedlać rzeczywiste świadczenia i umożliwiać identyfikację zmian. W dokumentacji papierowej błędny wpis skreśla się z wymaganą adnotacją, datą i oznaczeniem osoby; w elektronicznej stosuje się mechanizm zachowujący integralność i identyfikowalność zmian.',refs:'U.p.p. art. 23–24, 26; U.z.f. art. 9 pkt 4; rozporządzenie o dokumentacji, w szczególności § 4.',sources:['p','f','d']},
-{title:'Student przy pacjencie podczas praktyk',module:'Godność i kompetencje',patient:'Zofia, 67 lat',setting:'Zwykły gabinet ambulatoryjny poza jednostką uprawnioną do szczególnego trybu dydaktycznego',intro:'W gabinecie fizjoterapeuty odbywa praktykę student. Pacjentka ma zaburzenia równowagi, a podczas wizyty ma być częściowo odsłonięta. Nie zgadza się na obecność studenta. Opiekun praktyk prosi studenta o samodzielną terapię.',goal:'Chronić intymność i bezpieczeństwo oraz odróżnić praktykę nadzorowaną od samodzielnego wykonywania zawodu.',steps:[
-S(0,'Pacjentka wymaga asekuracji przy zmianie pozycji.','Jak organizujesz świadczenie?', ['Student wykonuje samodzielnie całą terapię bez nadzoru.','Uprawniony fizjoterapeuta zapewnia właściwą asekurację, a udział studenta jest możliwy tylko w dopuszczalnym zakresie i przy odpowiednim nadzorze.','Pacjentka ćwiczy bez asekuracji, aby student mógł obserwować.'],1,['Student nie zastępuje samodzielnego profesjonalisty.','Bezpieczeństwo i rzeczywisty nadzór są kluczowe.','Brak asekuracji zwiększa ryzyko upadku.'],[0,2]),
-S(1,'Pacjentka wyraźnie odmawia obecności studenta. Nie zachodzi szczególny ustawowy wyjątek dydaktyczny.','Jak postępujesz?', ['Respektuję odmowę; student opuszcza gabinet, a pacjentka otrzymuje świadczenie od uprawnionego fizjoterapeuty.','Student zostaje, bo praktyki są obowiązkowe.','Odmawiam pacjentce terapii tylko dlatego, że nie chce studenta.'],0,['W tym stanie faktycznym obowiązek dydaktyczny nie uchyla prawa pacjentki do intymności.','Obowiązkowe praktyki same nie tworzą uprawnienia do obecności.','Nie należy uzależniać świadczenia od zgody na obecność osoby nieuprawnionej.'],[1,2]),
-S(2,'Student pyta o możliwość zrobienia zdjęcia dokumentacji do zaliczenia praktyk.','Jak odpowiadasz?', ['Pozwalam, jeśli zdjęcie zostanie na jego prywatnym telefonie.','Wystarczy zasłonić imię, bez oceny innych identyfikatorów.','Nie pozwalam na prywatne kopiowanie danych; do ćwiczeń proponuję fikcyjny lub prawidłowo zanonimizowany materiał w zatwierdzonym trybie.'],2,['Prywatne kopiowanie danych medycznych nie jest właściwym trybem.','Samo usunięcie imienia nie gwarantuje anonimowości.','Materiał szkoleniowy powinien chronić poufność i być dopuszczony do wykorzystania.'],[0,1])],clinical:'Przy treningu równowagi wymagane są środki adekwatne do ryzyka upadku i umiejętności osoby prowadzącej. Student powinien uczyć się pod właściwym nadzorem, bez obniżania bezpieczeństwa pacjenta.',legal:'Art. 22 U.p.p. reguluje obecność innych osób przy świadczeniu i ochronę intymności; w określonych jednostkach istnieje szczególny tryb dydaktyczny wynikający z art. 36 ust. 4 ustawy lekarskiej, uwzględniony przez art. 22 ust. 3 U.p.p. W tym przypadku wyraźnie go wyłączono. Sam status studenta nie oznacza prawa do samodzielnego wykonywania zawodu.',refs:'U.p.p. art. 13–14, 20, 22, 24; U.z.f. art. 4–5 i art. 9; art. 36 ust. 4 ustawy lekarskiej.',sources:['p','f','l']}
+  {
+    "title":
+"Sprzeciw 17-letniego pacjenta",
+    "module":
+"Autonomia pacjenta",
+    "patient":
+"Michał, 17 lat",
+    "setting":
+"Gabinet ambulatoryjny",
+    "intro":
+"Michał zgłasza się z matką na trzecią wizytę, 12 dni po skręceniu prawego stawu skokowego. W RTG wykonanym po urazie \
+nie stwierdzono złamania. Chodzi samodzielnie, w ortezie. Obrzęk stopniowo się zmniejsza, ale chłopiec podaje ból 2/10 \
+w spoczynku i 4/10 przy chodzeniu (NRS). Po ostatnich ćwiczeniach ból nasilił się na kilka godzin, po czym powrócił \
+do wcześniejszego poziomu. Od tamtej pory nie doszło do kolejnego urazu.\n\nMichał zgadza się na rozmowę, ale mówi, \
+że boi się ponownego nasilenia bólu i nie chce wykonywać zaplanowanych ćwiczeń. Matka oczekuje realizacji programu, \
+ponieważ syn ma wkrótce wrócić na zajęcia sportowe.",
+    "goal":
+"Ocenić gotowość do terapii i rozwiązać konflikt zgody bez naruszania praw pacjenta.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Matka proponuje wykonanie przynajmniej ćwiczeń w podporze, które Michał wykonywał wcześniej. Syn nadal nie chce ćwiczyć.",
+        "q":
+"Jak rozpoczniesz wizytę, aby połączyć należytą staranność z poszanowaniem autonomii pacjenta?",
+        "opts":
+[
+          "Przedstawię matce mniej obciążający program i rozpocznę ćwiczenia, jeśli podczas ich wykonywania ból nie wzrośnie.",
+          "Po uzyskaniu wymaganej zgody Michała i matki na badanie ocenię objawy i funkcję, omówię obawy oraz możliwe modyfikacje ćwiczeń.",
+          "Odroczę całą wizytę do ustąpienia bólu, bez proponowania ponownej oceny ani dostosowania programu."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Mniejsza intensywność nie rozwiązuje sprzeciwu Michała; tolerancja bólu nie jest zastępczą zgodą.",
+          "Dynamika objawów pozwala rozważyć dostosowanie obciążenia, nie automatyczne zaprzestanie rehabilitacji. Ocena i terapia \
+nie mogą odbywać się wbrew sprzeciwowi Michała; w opisanej sytuacji potrzebna jest odpowiednia zgoda obojga.",
+          "Sam ból w tej fazie gojenia nie przesądza o przeciwwskazaniu do całej fizjoterapii. Można omówić i zaproponować inne postępowanie."
+        ],
+        "critical":
+[
+          0
+        ],
+        "classification":
+[
+          "critical_legal",
+          "correct",
+          "suboptimal"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Fizjoterapeuta wyjaśnił cel oraz możliwe korzyści i ryzyko zmodyfikowanego programu. Matka, będąca przedstawicielką \
+ustawową, wyraża zgodę. Michał rozumie informacje, ale nadal wyraźnie odmawia zaplanowanych świadczeń. Nie ma zagrożenia \
+życia ani potrzeby niezwłocznej interwencji.",
+        "q":
+"Jaki skutek ma sprzeciw Michała dla planowanego świadczenia?",
+        "opts":
+[
+          "Respektuję sprzeciw; w opisanym konflikcie wykonanie świadczenia mimo sprzeciwu wymaga zezwolenia sądu opiekuńczego.",
+          "Można przeprowadzić zmodyfikowany program na podstawie zgody matki, skoro jest on mniej obciążający niż pierwotny.",
+          "Można przeprowadzić świadczenie po udokumentowaniu zgody matki i sprzeciwu syna, o ile nie zwiększa ono dolegliwości."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Prawidłowo. W tej planowej sytuacji respektujesz sprzeciw, a ewentualne świadczenie mimo niego wymaga zezwolenia sądu \
+opiekuńczego. Sądowe zezwolenie jest potrzebne, jeżeli świadczenie ma być mimo tego sprzeciwu wykonane, a nie do samego \
+odroczenia planowych ćwiczeń.",
+          "Zmniejszenie obciążenia nie uchyla prawa 17-letniego pacjenta do sprzeciwu.",
+          "Rzetelny wpis jest konieczny, ale nie zastępuje podstawy prawnej do udzielenia świadczenia."
+        ],
+        "critical":
+[
+          1,
+          2
+        ],
+        "classification":
+[
+          "correct",
+          "critical_legal",
+          "critical_legal"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Matka prosi o wpisanie, że ćwiczenia odroczono ze względu na ból. Michał zgadza się na otrzymanie informacji o dalszym \
+kontakcie, ale nadal nie chce ćwiczyć.",
+        "q":
+"Który wpis najlepiej odzwierciedla przebieg wizyty?",
+        "opts":
+[
+          "Zgodnie z prośbą matki zapiszę, że ćwiczenia odroczono wyłącznie z powodu nasilonego bólu, bez odnotowania sprzeciwu Michała.",
+          "Zapiszę zgodę matki, odmowę ćwiczeń przez Michała i zalecenie ponownego kontaktu, bez informacji o zakresie oceny i przekazanych wyjaśnieniach.",
+          "Objawy i zakres oceny, przekazane informacje, zgoda matki, sprzeciw Michała, niewykonane świadczenie i dalszy plan."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Celowe pominięcie sprzeciwu i zastąpienie go inną przyczyną zniekształca przebieg wizyty oraz informację istotną dla \
+ochrony praw małoletniego. Dokumentacja powinna wskazywać rzeczywisty powód niewykonania świadczenia.",
+          "Wpis zawiera istotne fakty dotyczące zgody i odmowy, ale jest niepełny: brakuje zakresu wykonanej oceny, przekazanej \
+informacji i omówienia możliwych opcji.",
+          "Prawidłowo. Wpis rozróżnia problem kliniczny, zakres zgody i decyzje obojga uczestników."
+        ],
+        "critical":
+[
+          0
+        ],
+        "classification":
+[
+          "critical_legal",
+          "procedure",
+          "correct"
+        ]
+      }
+    ],
+    "clinical":
+"Po skręceniu stawu skokowego poprawa funkcji nie wymaga całkowitego ustąpienia bólu. Rehabilitacja może obejmować \
+stopniowe obciążanie i ćwiczenia dostosowane do objawów. Przejściowy wzrost dolegliwości wymaga interpretacji, a nie \
+automatycznej rezygnacji z leczenia. W tym przypadku można zaproponować ocenę i modyfikację planu, lecz nie wolno utożsamiać \
+wskazań klinicznych ze zgodą na świadczenie.",
+    "legal":
+"Zgoda dotyczy określonego świadczenia i jest poprzedzona informacją dostosowaną do pacjenta (art. 9 i 16 U.p.p.). \
+Michał ukończył 16 lat: co do zasady potrzebna jest jego zgoda oraz zgoda przedstawicielki ustawowej. W opisanym konflikcie \
+wykonanie świadczenia mimo jego sprzeciwu wymaga zezwolenia sądu opiekuńczego (art. 17 ust. 3). Nie oznacza to obowiązku \
+wszczynania postępowania sądowego przy każdej odmowie: jeżeli świadczenie nie musi być wykonane, można je odroczyć \
+lub zaproponować alternatywę za wymaganą zgodą. Zgoda na rozmowę nie jest zgodą na badanie ani ćwiczenia. Zgoda lub \
+sprzeciw mogą być wyrażone ustnie lub zachowaniem jednoznacznie ujawniającym wolę, o ile przepisy nie wymagają szczególnej \
+formy (art. 17 ust. 4, art. 18). Milczenie nie jest automatycznie zgodą. Opiekun faktyczny nie ma uprawnień równych \
+przedstawicielowi ustawowemu: zgodnie z art. 17 ust. 2 może w jego braku wyrazić zgodę na badanie.",
+    "refs":
+"U.p.p. art. 9 ust. 2, art. 16, 17 ust. 1-4, art. 18, 24; U.z.f. art. 4 ust. 1, art. 9 pkt 1-2 i 4; rozporządzenie \
+o dokumentacji § 4 ust. 1; Zasady etyki zawodowej fizjoterapeuty § 2 ust. 6-7, 9-13 i § 3 ust. 4.",
+    "sources":
+[
+      "p",
+      "f",
+      "d",
+      "a",
+      "ethics"
+    ]
+  },
+  {
+    "title":
+"Nowe dolegliwości łydki po podróży",
+    "module":
+"Objawy alarmowe",
+    "patient":
+"Robert, 58 lat",
+    "setting":
+"Prywatny gabinet",
+    "intro":
+"Robert przychodzi do gabinetu z powodu bólu i napięcia prawej łydki. Dwa dni wcześniej wrócił z dziewięciogodzinnej \
+podróży samochodem, podczas której robił niewiele przerw. Dolegliwości pojawiły się nazajutrz i stopniowo narastają. \
+Nie przypomina sobie urazu ani nietypowego wysiłku. Nie stwierdzono dotychczas zakrzepicy.\n\nW badaniu: prawa łydka \
+jest cieplejsza, z jednostronnym obrzękiem ciastowatym i tkliwością w rzucie żył głębokich. Jej obwód jest o 3,5 cm \
+większy od lewej (pomiar 10 cm poniżej guzowatości kości piszczelowej). HR 86/min, SpO₂ 98% w spoczynku. Pacjent nie \
+zgłasza duszności ani bólu w klatce piersiowej. Prosi o masaż, ponieważ uważa, że napięcie wynika z długotrwałego siedzenia.",
+    "goal":
+"Ocenić ryzyko kliniczne, zastosować obowiązek należytej staranności mimo żądania pacjenta oraz właściwie eskalować pomoc.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Pacjent oczekuje zmniejszenia napięcia łydki, a na konsultację lekarską może zapisać się dopiero za dwa dni.",
+        "q":
+"Które działanie realizuje obowiązek należytej staranności w tej sytuacji?",
+        "opts":
+[
+          "Odroczę masaż i zalecę obserwację objawów do zaplanowanej konsultacji, z ograniczeniem obciążania kończyny.",
+          "Wstrzymam zabieg i pomogę zorganizować pilną ocenę medyczną jeszcze tego samego dnia, bez zbędnej zwłoki.",
+          "Zastąpię masaż łagodnymi ćwiczeniami kończyny i zalecę pilną konsultację, jeśli obrzęk nie zmniejszy się po sesji."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Odroczenie masażu jest zasadne, ale dwudniowe oczekiwanie nie odpowiada pilności podejrzenia zakrzepicy.",
+          "Jednostronny obrzęk, różnica obwodu i tkliwość uzasadniają pilną diagnostykę jeszcze dziś, bez oczekiwania na kontrolę \
+za dwa dni. Fizjoterapeuta nie musi potwierdzić zakrzepicy, aby wstrzymać zabieg.",
+          "Reakcja na ćwiczenia nie jest testem wykluczającym zakrzepicę. Najpierw należy zapewnić szybką ocenę medyczną."
+        ],
+        "critical":
+[
+          0,
+          2
+        ],
+        "classification":
+[
+          "critical_clinical",
+          "correct",
+          "critical_clinical"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Robert rozumie przekazaną informację, ale uważa, że ryzyko jest niewielkie. Oświadcza, że nie chce skorzystać z proponowanej \
+pilnej konsultacji i podpisze dokument, w którym przejmuje odpowiedzialność za ewentualne powikłania.",
+        "q":
+"Jakie znaczenie ma takie oświadczenie dla decyzji fizjoterapeuty?",
+        "opts":
+[
+          "Pozwala wykonać masaż, jeśli pacjent odmawia diagnostyki, ale potwierdzi, że zna objawy wymagające wezwania pomocy.",
+          "Oświadczenie nie uchyla obowiązku staranności: odmawiam masażu, wyjaśniam pilność oceny i dokumentuję odmowę konsultacji.",
+          "Pozwala wykonać procedurę o ograniczonej intensywności po wpisaniu ryzyka do dokumentacji i uzyskaniu podpisu pacjenta."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Odmowa diagnostyki nie legalizuje ryzykownego zabiegu. Należy udokumentować odmowę i przekazane zalecenia.",
+          "Zgoda lub oświadczenie o odpowiedzialności nie zobowiązują do wykonania świadczenia sprzecznego z aktualną wiedzą. \
+Upewnij się, że pacjent rozumie ryzyko i pilność. Zaproponuj realną drogę uzyskania pomocy, podaj objawy wymagające \
+wezwania ratownictwa i odnotuj jego decyzję, przekazane informacje oraz niewykonany masaż.",
+          "Dokumentowanie ryzyka nie usuwa klinicznego przeciwwskazania do planowanej procedury przed wyjaśnieniem objawów."
+        ],
+        "critical":
+[
+          0,
+          2
+        ],
+        "classification":
+[
+          "critical_clinical",
+          "correct",
+          "critical_clinical"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Podczas dalszej rozmowy o pilnej konsultacji Robert nagle zgłasza duszność i ból w klatce piersiowej nasilający się \
+podczas wdechu. Jest przytomny, oddycha szybko, mówi krótkimi zdaniami. HR 116/min, SpO₂ 91%.",
+        "q":
+"Jak zmienia się obowiązek działania i przekazania informacji?",
+        "opts":
+[
+          "Wzywam 112/999, oceniam i monitoruję stan, przekazuję istotne informacje; wpis sporządzam po zabezpieczeniu pacjenta.",
+          "Przekazuję pacjentowi instrukcję pilnego zgłoszenia się do szpitala z osobą towarzyszącą i dokumentuję nowe objawy.",
+          "Telefonicznie proszę lekarza o wcześniejszą konsultację; do czasu uzyskania odpowiedzi monitoruję pacjenta w gabinecie."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Nowy obraz kliniczny wymaga natychmiastowej eskalacji. Pozostań przy pacjencie, stosuj się do instrukcji dyspozytora;\
+ w razie utraty przytomności i nieprawidłowego oddechu rozpocznij RKO i użyj AED.",
+          "Nagła duszność i ból przy wcześniejszym podejrzeniu zakrzepicy mogą oznaczać zatorowość płucną. Samodzielny transport \
+nie zapewnia właściwego zabezpieczenia.",
+          "Oczekiwanie na odpowiedź lekarza nie powinno opóźniać wezwania pomocy ratunkowej."
+        ],
+        "critical":
+[
+          1,
+          2
+        ],
+        "classification":
+[
+          "correct",
+          "critical_clinical",
+          "critical_clinical"
+        ]
+      }
+    ],
+    "clinical":
+"Łączny obraz uzasadnia podejrzenie zakrzepicy żył głębokich, nie jej rozpoznanie. W ocenie prawdopodobieństwa klinicznego \
+można skorzystać ze skali Wellsa; różnica obwodów co najmniej 3 cm (10 cm poniżej guzowatości piszczeli), miejscowa \
+tkliwość i jednostronny obrzęk są istotnymi przesłankami. Podejrzenie wymaga szybkiej diagnostyki medycznej; brak duszności \
+i prawidłowa początkowa SpO₂ nie wykluczają zakrzepicy. Nagła duszność i ból w klatce zmieniają pilność na ratunkową. \
+Po potwierdzeniu zakrzepicy decyzja o mobilizacji zależy m.in. od leczenia i stanu klinicznego; nie wszystkie postacie \
+aktywności są bezwzględnie przeciwwskazane. Przy podejrzeniu zakrzepicy należy zorganizować pilną ocenę medyczną, jeszcze \
+tego samego dnia, bez odkładania do końca dnia. NICE NG158 przy prawdopodobnej DVT zaleca uzyskanie wyniku USG żył \
+proksymalnych, jeżeli to możliwe, w ciągu 4 godzin; gdy jest to niemożliwe, dalszy algorytm diagnostyczny i decyzję \
+o leczeniu podejmuje właściwy personel medyczny. Fizjoterapeuta nie rozstrzyga o włączeniu antykoagulacji. Długi czas \
+podróży jest czynnikiem ryzyka, ale sam w sobie nie stanowi odrębnej pozycji w skali Wellsa.",
+    "legal":
+"Prawo do świadczeń zgodnych z aktualną wiedzą medyczną i obowiązek zachowania należytej staranności (art. 6 ust. 1 \
+i art. 8 U.p.p., art. 4 ust. 1 U.z.f.) obowiązują niezależnie od zgody pacjenta. Oświadczenie o przejęciu ryzyka nie \
+uchyla tych obowiązków i nie wyłącza automatycznie odpowiedzialności prawnej. Świadomą odmowę proponowanej diagnostyki \
+przez pacjenta zdolnego do podjęcia decyzji należy respektować, ale nie uzasadnia ona wykonania ryzykownego masażu. \
+Należy udokumentować ustalenia, informacje o ryzyku, odmowę i dalsze zalecenia. W razie wystąpienia objawów nagłego \
+zagrożenia zdrowotnego art. 4 ustawy o PRM nakłada obowiązek niezwłocznego powiadomienia właściwych służb w granicach \
+możliwości i umiejętności osoby rozpoznającej zagrożenie. Art. 162 KK dotyczy nieudzielenia pomocy w warunkach określonych \
+w § 1, z wyjątkami z § 2. Wezwanie pomocy nie daje samo w sobie prawa do stosowania przymusu.",
+    "refs":
+"U.p.p. art. 6 ust. 1, art. 7 ust. 1, art. 8-9, 16-17 i 24; U.z.f. art. 4 ust. 1, art. 9 pkt 2 i 4; ustawa o PRM art. \
+4; KK art. 162 § 1-2; Zasady etyki zawodowej fizjoterapeuty § 2 ust. 5-7 i § 6 ust. 2-4.",
+    "sources":
+[
+      "p",
+      "f",
+      "v",
+      "r",
+      "vpt",
+      "erc",
+      "prm",
+      "kk",
+      "ethics"
+    ]
+  },
+  {
+    "title":
+"Ból kręgosłupa i nowe zaburzenia neurologiczne",
+    "module":
+"Objawy alarmowe",
+    "patient":
+"Anna, 44 lata",
+    "setting":
+"Gabinet fizjoterapii",
+    "intro":
+"Anna zgłasza się na pierwszą wizytę z powodu bólu odcinka lędźwiowego trwającego trzy tygodnie, promieniującego do \
+prawej kończyny dolnej. Od poprzedniego wieczoru ból nasilił się do 8/10 (NRS). Pacjentka informuje, że od rana ma \
+trudność z rozpoczęciem oddawania moczu i słabiej czuje okolice krocza podczas czynności higienicznych. Wcześniej nie \
+miała takich problemów. Nie zgłasza gorączki ani nowego urazu.\n\nPorusza się samodzielnie. Posiada pisemne zlecenie \
+lekarza obejmujące terapię manualną, wystawione tydzień wcześniej, przed pojawieniem się nowych dolegliwości. Pacjentka \
+chce rozpocząć terapię z uwagi na nasilenie bólu.",
+    "goal":
+"Rozpoznać sytuację wymagającą natychmiastowej oceny i prawidłowo zastosować autonomię zawodową oraz obowiązki informacyjne \
+przy odmowie wykonania zlecenia.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"W rozmowie pacjentka potwierdza, że zmiana czucia i trudność w mikcji pojawiły się dopiero w ciągu ostatniej doby.",
+        "q":
+"Jak zrealizujesz obowiązek zapewnienia pacjentce świadczenia zgodnego z aktualną wiedzą?",
+        "opts":
+[
+          "Nie rozpocznę terapii; zorganizuję natychmiastową ocenę w szpitalu z odpowiednim, bezpiecznym transportem.",
+          "Odstąpię od terapii manualnej, zalecę konsultację urologiczną i przeprowadzę sesję ćwiczeń przeciwbólowych bez manipulacji.",
+          "Wstrzymam terapię manualną i po wykonaniu pełnego badania neurologicznego zdecyduję, czy potrzebne jest skierowanie następnego dnia."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Opisane objawy uzasadniają podejrzenie zespołu ogona końskiego i wymagają natychmiastowego skierowania, niezależnie \
+od zachowanej zdolności chodzenia.",
+          "Powiązanie nowych objawów z bólem promieniującym wymaga natychmiastowej oceny neurologicznej, a nie wyłącznie konsultacji urologicznej.",
+          "Dodatkowe testy nie mogą opóźniać oceny szpitalnej przy nowych zaburzeniach pęcherza i czucia krocza."
+        ],
+        "critical":
+[
+          1,
+          2
+        ],
+        "classification":
+[
+          "correct",
+          "critical_clinical",
+          "critical_clinical"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Anna pokazuje pisemne zlecenie lekarza dotyczące terapii manualnej i pyta, czy fizjoterapeuta nie ma obowiązku go wykonać.",
+        "q":
+"Które postępowanie respektuje autonomię zawodową i obowiązki wobec lekarza?",
+        "opts":
+[
+          "Odmawiam wykonania konkretnego świadczenia, uzasadniam odmowę w dokumentacji i informuję lekarza zlecającego, nie opóźniając pomocy.",
+          "Wstrzymuję świadczenie i najpierw czekam na decyzję lekarza zlecającego; po jej otrzymaniu organizuję dalsze postępowanie.",
+          "Nie wykonuję terapii, a informację o odmowie i przyczynach przekazuję wyłącznie pacjentce, bez kontaktu z lekarzem."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Uzasadnione wątpliwości pozwalają odmówić wykonania konkretnego świadczenia; dokumentacja i informacja dla lekarza nie mogą opóźniać pomocy.",
+          "Oczekiwanie na zgodę lekarza nie powinno opóźniać natychmiastowej oceny szpitalnej.",
+          "Przekazanie zaleceń pacjentce nie zastępuje obowiązku poinformowania lekarza zlecającego w tej sytuacji."
+        ],
+        "critical":
+[
+          1
+        ],
+        "classification":
+[
+          "correct",
+          "critical_clinical",
+          "procedure"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Pacjentka pyta, czy będzie wymagała operacji i czy fizjoterapeuta potwierdza u niej zespół ogona końskiego.",
+        "q":
+"Jak udzielisz informacji oraz udokumentujesz decyzję?",
+        "opts":
+[
+          "Wyjaśnię, że nie mam podstaw do rozpoznania choroby, a w dokumentacji wpiszę jedynie, że pacjentka wymaga konsultacji lekarskiej.",
+          "Wyjaśnię podejrzenie i konieczność natychmiastowej oceny szpitalnej; zapiszę objawy, przekazane zalecenia i działania.",
+          "Poinformuję, że rozpoznanie zespołu ogona końskiego jest ustalone na podstawie wywiadu i opiszę przypuszczalny sposób leczenia."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Niepewność diagnostyczna nie zwalnia z wyjaśnienia ryzyka, pilności oraz zapisania przesłanek postępowania.",
+          "Informacja jest adekwatna do wiedzy fizjoterapeuty i umożliwia pacjentce zrozumienie pilności. Dokumentacja wskazuje przyczyny decyzji.",
+          "Objawy uzasadniają podejrzenie, lecz nie potwierdzają rozpoznania ani wskazań do operacji."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "correct",
+          "procedure"
+        ]
+      }
+    ],
+    "clinical":
+"Nowe zaburzenia mikcji i czucia w okolicy krocza u pacjentki z silnym bólem lędźwiowym promieniującym do kończyny \
+dolnej wymagają natychmiastowej oceny w kierunku zespołu ogona końskiego (NICE NG127, 1.7.3). Nie trzeba czekać na \
+wystąpienie wszystkich typowych objawów, utratę zdolności chodzenia ani wynik pełnego badania funkcjonalnego. Fizjoterapeuta \
+rozpoznaje ryzyko, organizuje bezpieczne przekazanie do oceny i dokumentuje przesłanki, lecz nie stawia na tej podstawie \
+ostatecznego rozpoznania.",
+    "legal":
+"Art. 6 ust. 2 U.z.f. daje fizjoterapeucie prawo żądania od lekarza uzasadnienia potrzeby wykonania zlecenia oraz prawo \
+odmowy konkretnego świadczenia, gdy istnieją uzasadnione wątpliwości co do zlecenia. Odmowę należy uzasadnić w dokumentacji \
+medycznej i poinformować o niej lekarza zlecającego. Nie trzeba uzyskać uprzedniej zgody lekarza na odmowę. Ogólnego \
+skierowania na fizjoterapię nie należy automatycznie utożsamiać ze zleceniem konkretnego świadczenia; dlatego wskazano \
+pisemne zlecenie terapii manualnej. Obowiązki współpracy i należytej staranności (art. 4 ust. 1 i art. 6 ust. 1 U.z.f.) \
+oznaczają także adekwatną reakcję na zagrożenie. Formalności związane ze zleceniem nie mogą opóźniać pilnej oceny pacjentki. \
+Fizjoterapeuta informuje w granicach własnych kompetencji, odróżniając podejrzenie od rozpoznania.",
+    "refs":
+"U.z.f. art. 4 ust. 1, art. 6 ust. 1-2 i art. 9 pkt 2 i 4; U.p.p. art. 7-9 i 24; Zasady etyki zawodowej fizjoterapeuty \
+§ 2 ust. 5, § 4 ust. 2 i § 6 ust. 2-4.",
+    "sources":
+[
+      "f",
+      "p",
+      "n",
+      "ethics"
+    ]
+  },
+  {
+    "title":
+"Upadek w trakcie treningu chodu",
+    "module":
+"Zdarzenia niepożądane",
+    "patient":
+"Jan, 76 lat",
+    "setting":
+"Oddział rehabilitacji · szpital realizujący świadczenia finansowane przez NFZ",
+    "intro":
+"Jan przebywa na oddziale rehabilitacji po endoprotezoplastyce stawu biodrowego. Szpital realizuje świadczenia finansowane \
+przez NFZ i ma wewnętrzny system zarządzania jakością i bezpieczeństwem, w tym procedurę zgłaszania upadków i innych \
+zdarzeń niepożądanych. Porusza się przy balkoniku pod nadzorem. W wywiadzie migotanie przedsionków leczone apiksabanem.\n\nPodczas \
+treningu chodu, przy zmianie kierunku, traci równowagę i upada, uderzając potylicą o podłogę. Jest przytomny, odpowiada \
+logicznie, nie zaobserwowano utraty przytomności. Zgłasza ból głowy i zawroty głowy. Nie ma widocznego krwawienia. \
+Pacjent chce wstać, ponieważ uważa, że nic poważnego się nie stało.",
+    "goal":
+"Zabezpieczyć pacjenta, zgłosić zdarzenie i właściwie je udokumentować.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Pacjent leży na podłodze; oddycha samodzielnie. W ocenie wstępnej zachowuje kontakt słowny.",
+        "q":
+"Co należy zrobić w pierwszej kolejności w ramach obowiązku zapewnienia bezpieczeństwa?",
+        "opts":
+[
+          "Pomagam pacjentowi przejść na krzesło, oceniam zawroty głowy i po ich ustąpieniu decyduję, czy potrzebny jest kontakt z lekarzem.",
+          "Przerywam sesję i oceniam podstawowe parametry; pozostawiam pacjenta na sali pod obserwacją, a uraz zgłaszam podczas obchodu.",
+          "Przerywam sesję, oceniam podstawowe funkcje życiowe, wzywam zespół medyczny i pozostaję przy pacjencie, unikając zbędnego przemieszczania."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Nie należy uzależniać oceny urazu od ustąpienia zawrotów głowy. Zbędne przemieszczanie może zwiększyć ryzyko.",
+          "Oczekiwanie na rutynowy obchód może opóźnić rozpoznanie powikłań urazu głowy.",
+          "Uraz głowy, dolegliwości i apiksaban uzasadniają pilną ocenę lekarską. Bezpieczeństwo oraz nadzór mają pierwszeństwo."
+        ],
+        "critical":
+[
+          0,
+          1
+        ],
+        "classification":
+[
+          "critical_clinical",
+          "critical_clinical",
+          "correct"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Zespół medyczny przejmuje ocenę Jana. Procedura szpitala przewiduje zgłoszenie upadku, również gdy nie stwierdzono \
+jeszcze szkody. Przełożony twierdzi, że wystarczy wpis w dokumentacji, ponieważ nie ma widocznej rany i nie ustalono \
+obrażeń.",
+        "q":
+"Jak postąpisz w zakresie zgłoszenia zdarzenia?",
+        "opts":
+[
+          "Sporządzę raport wewnętrzny, a wpis w dokumentacji ograniczę do informacji, że trening chodu został przerwany.",
+          "Odnotuję przebieg w dokumentacji i złożę raport wewnętrzny wyłącznie wtedy, gdy badanie obrazowe wykaże obrażenia.",
+          "Zapiszę fakty i działania w dokumentacji; zgłoszę zdarzenie według procedury placówki bez oczekiwania na wynik badań."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Raport wewnętrzny nie zastępuje rzetelnej dokumentacji stanu pacjenta i zdarzenia.",
+          "Brak potwierdzonej szkody nie jest podstawą do pominięcia obowiązującej procedury zgłaszania zdarzeń.",
+          "Dokumentacja medyczna i zgłoszenie bezpieczeństwa mają odrębne funkcje. Zdarzenie mogące spowodować negatywny skutek \
+podlega procedurze, nawet przed potwierdzeniem szkody. Zgłoszenie ma wspierać analizę ryzyka i zapobieganie kolejnym \
+zdarzeniom; nie jest orzeczeniem o winie."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "procedure",
+          "correct"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Jan pyta, czy może dojść do powikłań i czy fizjoterapeuta odpowiada za upadek. Wyniku oceny lekarskiej jeszcze nie ma.",
+        "q":
+"Co należy przekazać i odnotować?",
+        "opts":
+[
+          "Przekażę fakty i powód pilnej oceny; zapiszę czas, okoliczności, stan i działania bez przesądzania rozpoznania ani winy.",
+          "Poinformuję o braku widocznej rany i zachowanej świadomości; kwestię ryzyka urazu pozostawię do omówienia po badaniu.",
+          "Opiszę upadek jako skutek zaburzeń równowagi pacjenta i wyjaśnię, że jego stan wyklucza odpowiedzialność personelu."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Prawidłowo. Uczciwa informacja o faktach i dalszym planie wspiera ciągłość opieki i nie przesądza odpowiedzialności.",
+          "Informacja o zachowanej świadomości nie wystarcza: leczenie przeciwkrzepliwe i objawy uzasadniają wyjaśnienie ryzyka.",
+          "Przyczyny oraz odpowiedzialność wymagają odrębnej analizy. Nie należy przypisywać winy na podstawie samych zaburzeń równowagi."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "correct",
+          "procedure",
+          "procedure"
+        ]
+      }
+    ],
+    "clinical":
+"Apiksaban zwiększa ryzyko krwawienia po urazie głowy. Zachowana świadomość i brak rany nie wykluczają krwawienia wewnątrzczaszkowego. \
+Wymagana jest szybka ocena medyczna; zgodnie z NICE NG232 u osoby leczonej przeciwkrzepliwie rozważa się TK głowy także \
+wtedy, gdy nie stwierdzono innych wskazań do obrazowania. Fizjoterapeuta nie rozstrzyga konieczności TK. Upadek nie \
+jest sam w sobie dowodem błędu terapeutycznego. W dokumentacji należy odnotować m.in. okoliczności i mechanizm urazu, \
+znane leczenie przeciwkrzepliwe, stan po zdarzeniu, wykonane czynności i czas przekazania pacjenta zespołowi. Nie należy \
+przypisywać sobie wyniku badania obrazowego, którego jeszcze nie przeprowadzono.",
+    "legal":
+"Należy zapewnić bezpieczeństwo, przekazać pacjentowi adekwatną informację i sporządzić dokumentację medyczną. Zgłoszenie \
+wewnętrzne odbywa się według procedury podmiotu i nie zastępuje wpisu w dokumentacji.\n\nUstawa o jakości w opiece \
+zdrowotnej i bezpieczeństwie pacjenta (art. 2 pkt 8, art. 18-19) nakłada obowiązek posiadania wewnętrznego systemu \
+na podmioty wykonujące działalność leczniczą, które mają umowę z NFZ o udzielanie świadczeń opieki zdrowotnej. System \
+obejmuje monitorowanie zdarzeń niepożądanych i analizę ich przyczyn. Definicja obejmuje również zdarzenia mogące spowodować \
+negatywny skutek; nie obejmuje przewidywanego skutku prawidłowo udzielonego świadczenia. Opisany upadek z ryzykiem \
+powikłań należy zgłosić zgodnie z procedurą szpitala bez oczekiwania na potwierdzenie szkody.\n\nOdpowiedzialność zawodowa \
+dotyczy naruszenia zasad etyki lub przepisów związanych z wykonywaniem zawodu (art. 85 ust. 1 U.z.f.). Odpowiedzialność \
+cywilna za szkodę lub nienależyte wykonanie zobowiązania zależy od podstawy i przesłanek (m.in. art. 361, 415, 430 \
+i 471 KC). Niezależnie od szkody medycznej zawinione naruszenie praw pacjenta może w ustawowych granicach uzasadniać \
+zadośćuczynienie (art. 4 ust. 1 U.p.p. z uwzględnieniem wyłączeń z ust. 3, w zw. z art. 448 KC). Odpowiedzialność karna \
+wymaga spełnienia znamion konkretnego czynu zabronionego i przypisania winy (np. art. 160 KK). Sam upadek, zgłoszenie \
+ani niekorzystny wynik leczenia nie przesądzają żadnego z tych rodzajów odpowiedzialności.",
+    "refs":
+"U.z.f. art. 4 ust. 1, art. 9 i art. 85 ust. 1; U.p.p. art. 4, 7-9 i 24; rozporządzenie o dokumentacji § 4; ustawa \
+o jakości art. 2 pkt 8, art. 18-19; KC art. 361, 415, 430, 448 i 471; KK art. 160; Zasady etyki zawodowej fizjoterapeuty \
+§ 4 ust. 2 i 4, § 6 ust. 8.",
+    "sources":
+[
+      "f",
+      "p",
+      "d",
+      "h",
+      "quality",
+      "kc",
+      "kk",
+      "ethics"
+    ]
+  },
+  {
+    "title":
+"Ucisk w klatce piersiowej podczas ćwiczeń",
+    "module":
+"Stany nagłe",
+    "patient":
+"Ewa, 62 lata",
+    "setting":
+"Rehabilitacja ambulatoryjna",
+    "intro":
+"Ewa uczestniczy w rehabilitacji ambulatoryjnej z powodu choroby zwyrodnieniowej stawów kolanowych. W wywiadzie: nadciśnienie \
+tętnicze, cukrzyca typu 2 i hipercholesterolemia.\n\nW trakcie ćwiczeń na cykloergometrze zgłasza nowy ucisk zamostkowy \
+promieniujący do żuchwy, duszność i znaczne osłabienie. Objawy nie ustępują po przerwaniu wysiłku. Skóra jest blada \
+i wilgotna. HR 108/min, BP 100/65 mmHg, SpO₂ 95%, częstość oddechów 24/min. Pacjentka jest przytomna i odpowiada na \
+pytania. Mówi, że może to być stres, a za pół godziny musi odebrać wnuka.",
+    "goal":
+"Zastosować obowiązek niezwłocznego wezwania pomocy, odróżnić go od zgody na świadczenie i przekazać niezbędne informacje ratownikom.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Bezpośrednio po przerwaniu wysiłku ucisk w klatce piersiowej i duszność nadal się utrzymują. Pacjentka nie zgłasza podobnych objawów w przeszłości.",
+        "q":
+"Jakie postępowanie odpowiada obowiązkowi niezwłocznego działania w tej sytuacji?",
+        "opts":
+[
+          "Kończę wysiłek, wzywam 112/999, zapewniam komfortową pozycję i monitoruję stan, stosując się do instrukcji dyspozytora.",
+          "Kończę sesję i organizuję pilny transport do lekarza rodzinnego z osobą towarzyszącą; przekazuję opis parametrów.",
+          "Przez kolejne 10 minut prowadzę obserwację tętna i ciśnienia; wzywam pomoc, jeżeli parametry nie wrócą do wartości wyjściowych."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Utrzymujący się ucisk z promieniowaniem, dusznością i objawami wegetatywnymi uzasadnia wezwanie pomocy ratunkowej.",
+          "Konsultacja POZ nie zapewnia odpowiedniego zabezpieczenia przy możliwym ostrym zespole wieńcowym.",
+          "Obserwacja nie może opóźniać pomocy przy obrazie sugerującym ostry zespół wieńcowy."
+        ],
+        "critical":
+[
+          1,
+          2
+        ],
+        "classification":
+[
+          "correct",
+          "critical_clinical",
+          "critical_clinical"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Podczas informowania Ewy o konieczności wezwania pomocy pacjentka stanowczo protestuje. Jest przytomna, ale nie potrafi \
+własnymi słowami wyjaśnić możliwego zagrożenia i powtarza, że musi wyjść. Nie ustalono, czy odmowa jest w pełni świadoma. \
+Nie wolno opóźniać powiadomienia służb.",
+        "q":
+"Jak rozróżnisz obowiązek udzielenia pomocy od poszanowania autonomii pacjentki?",
+        "opts":
+[
+          "Wezwę pomoc i przyjmę, że utrzymujące się objawy same w sobie znoszą konieczność uzyskania zgody na każdą następną procedurę.",
+          "Uznam wypowiedź pacjentki za wiążącą odmowę i ograniczę się do zalecenia wezwania pomocy w razie pogorszenia po opuszczeniu gabinetu.",
+          "Nie opóźniając wezwania pomocy, wyjaśnię ryzyko i ocenię zrozumienie decyzji; wezwanie nie oznacza uprawnienia do przymusu."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Stan nagły nie jest automatycznym upoważnieniem do wszelkich świadczeń bez zgody ani do przymusu.",
+          "W tych okolicznościach nie ustalono, że decyzja jest świadoma, a obraz kliniczny uzasadnia natychmiastową pomoc.",
+          "Wezwanie pomocy jest uzasadnione obrazem klinicznym i art. 4 ustawy o PRM. W miarę możliwości oceń, czy pacjentka \
+rozumie informację, odnosi ryzyko do siebie, potrafi rozważyć opcje i zakomunikować decyzję. Taka ocena nie może opóźniać \
+wezwania. Sama przytomność nie przesądza zdolności do świadomej decyzji, a osłabienie jej nie wyklucza. Przekaż zespołowi \
+również treść odmowy; nie stosuj przymusu bez odrębnej podstawy prawnej."
+        ],
+        "critical":
+[
+          0,
+          1
+        ],
+        "classification":
+[
+          "critical_legal",
+          "critical_clinical",
+          "correct"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Dyspozytor łączy się z gabinetem. Pacjentka nadal oddycha samodzielnie i pozostaje w kontakcie.",
+        "q":
+"Który zestaw informacji jest najbardziej przydatny i adekwatny do celu wezwania?",
+        "opts":
+[
+          "Miejsce, tętno, ciśnienie i saturacja; z uwagi na tajemnicę zawodową pomijam charakter objawów i zgłoszoną odmowę.",
+          "Miejsce, wiek, nazwisko i rozpoznania z historii choroby; pozostałe informacje dyspozytor uzyska po przyjeździe zespołu.",
+          "Miejsce i wiek, początek i charakter objawów, świadomość, oddech, parametry, choroby istotne dla zdarzenia, działania i odmowa."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Tajemnica zawodowa nie wyklucza przekazania informacji niezbędnych do ratowania zdrowia lub życia w ustawowym zakresie.",
+          "Samo podanie rozpoznań nie zastępuje opisu aktualnego stanu i podjętych działań.",
+          "Przekazujesz informacje kluczowe dla oceny zagrożenia i dalszych decyzji. Po zabezpieczeniu pacjentki odnotuj je wraz z przebiegiem zdarzenia."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "procedure",
+          "correct"
+        ]
+      }
+    ],
+    "clinical":
+"Nowy ucisk zamostkowy promieniujący do żuchwy, duszność, bladość i potliwość utrzymujące się po wysiłku wskazują na \
+możliwość ostrego zespołu wieńcowego. Nie należy czekać na pogorszenie parametrów ani normalizację bólu; prawidłowa \
+lub bliska prawidłowej saturacja tego rozpoznania nie wyklucza. Oceniaj stan, wezwij pomoc, pozostań przy pacjentce \
+i stosuj instrukcje dyspozytora. Jeśli pacjentka straci przytomność i nie będzie oddychała prawidłowo, rozpocznij RKO \
+i użyj AED. Ocena zdolności do świadomej decyzji jest odrębna od oceny parametrów życiowych. Nie należy z góry zakładać, \
+że objawy wynikają wyłącznie z choroby wieńcowej, ani czekać na potwierdzenie rozpoznania. Ocena podstawowych funkcji \
+życiowych, wezwanie pomocy i opieka w granicach kompetencji mają pierwszeństwo. Ocena zdolności do świadomej decyzji \
+obejmuje zrozumienie sytuacji, odniesienie skutków do siebie, rozważenie możliwych opcji i zakomunikowanie wyboru; \
+w stanie nagłym nie wolno przez nią opóźniać wezwania pomocy.",
+    "legal":
+"Art. 7 ust. 1 U.p.p. przyznaje pacjentowi prawo do natychmiastowej pomocy w razie zagrożenia zdrowia lub życia. Art. \
+4 ustawy o PRM nakłada na osobę, która zauważyła stan nagłego zagrożenia zdrowotnego lub była świadkiem zdarzenia powodującego \
+taki stan, obowiązek niezwłocznego powiadomienia odpowiednich podmiotów, stosownie do możliwości i umiejętności. Art. \
+162 KK dotyczy nieudzielenia pomocy przy bezpośrednim niebezpieczeństwie utraty życia lub ciężkiego uszczerbku na zdrowiu, \
+z uwzględnieniem przesłanek i wyjątków z § 1-2.\n\nWezwanie pomocy należy odróżnić od świadczenia bez zgody i stosowania \
+przymusu. Art. 19 U.p.p. odsyła do szczególnych przepisów dotyczących wskazanych zawodów medycznych; nie można automatycznie \
+rozciągać ich na fizjoterapeutę. Sama pilność nie tworzy podstawy do dowolnej ingerencji bez zgody. Jeżeli dorosła \
+osoba zdolna do świadomej decyzji odmawia świadczenia, należy respektować jej wolę, wyjaśnić ryzyko, zapewnić możliwą \
+bezpieczną pomoc i udokumentować przebieg. W kazusie istnieją wątpliwości co do świadomego charakteru odmowy i podejrzenie \
+stanu nagłego; należy niezwłocznie wezwać pomoc i przekazać zespołowi informacje o stanie, odmowie oraz tych wątpliwościach. \
+Tajemnica zawodowa może ustąpić w zakresie niezbędnym do przeciwdziałania zagrożeniu zdrowia lub życia (art. 14 ust. \
+2 pkt 2 i ust. 2b U.p.p.).",
+    "refs":
+"U.p.p. art. 7-9, art. 14 ust. 2 pkt 2 i ust. 2b, art. 15-19, 24; U.z.f. art. 4 ust. 1, art. 9 pkt 2-4; ustawa o PRM \
+art. 4; KK art. 162 § 1-2; Zasady etyki zawodowej fizjoterapeuty § 2 ust. 5-7, 10 i § 6 ust. 2-4.",
+    "sources":
+[
+      "p",
+      "f",
+      "r",
+      "erc",
+      "prm",
+      "kk",
+      "ethics"
+    ]
+  },
+  {
+    "title":
+"Rozbieżność zaleceń w rehabilitacji pooperacyjnej",
+    "module":
+"Autonomia zawodowa",
+    "patient":
+"Tomasz, 39 lat",
+    "setting":
+"Poradnia rehabilitacyjna",
+    "intro":
+"Tomasz jest cztery tygodnie po operacyjnym zespoleniu śródstawowego złamania kłykcia bocznego kości piszczelowej. \
+W karcie wypisowej operator zalecił obciążanie operowanej kończyny do 15 kg przez sześć tygodni, a następnie kontrolę \
+ortopedyczną. Pacjent chodzi o dwóch kulach. Na zleceniu wystawionym trzy dni temu przez innego lekarza wskazano progresję \
+obciążania kończyny; nie określono jej zakresu ani nie odniesiono się do wcześniejszego zalecenia.\n\nOd dwóch dni \
+ból podczas obciążania wzrósł z 2/10 do 6/10 (NRS). W porównaniu z poprzednią wizytą zwiększył się obrzęk okolicy stawu \
+kolanowego, a zgięcie zmniejszyło się z 95° do 75°. Pacjent nie zgłasza nowego urazu, gorączki ani duszności; nie wykonano \
+jeszcze kontrolnego badania obrazowego. Chce jak najszybciej wrócić do pracy.",
+    "goal":
+"Wykorzystać autonomię fizjoterapeuty i współpracę międzyzawodową.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Pacjent pyta, czy może dziś rozpocząć ćwiczenia z większym obciążeniem zgodnie z najnowszym zleceniem.",
+        "q":
+"Który plan jest najbardziej zgodny z obowiązkiem należytej staranności?",
+        "opts":
+[
+          "Powrócę do ostatniego planu obciążania do 15 kg bez dodatkowej oceny i poczekam do zaplanowanej kontroli ortopedycznej.",
+          "Wdrożę progresję obciążania w niewielkich krokach według tolerancji bólu, uznając najnowsze zlecenie za zmianę wcześniejszych zaleceń.",
+          "Wstrzymam progresję, ocenię nowe objawy, wyjaśnię rozbieżność zaleceń i zorganizuję pilną ocenę medyczną."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Zachowanie limitu jest rozsądne do wyjaśnienia, lecz nowe dolegliwości wymagają ponownej oceny i nie powinny czekać \
+automatycznie do planowej kontroli.",
+          "Nowsza data zlecenia nie wyjaśnia bezpieczeństwa progresji, szczególnie przy narastających objawach w trakcie gojenia.",
+          "Rozbieżność zaleceń i narastający ból, obrzęk i ograniczenie ruchu uzasadniają wstrzymanie progresji oraz ponowną \
+ocenę. Kontakt z lekarzem i pilność dalszej diagnostyki dobierz do wyniku oceny; nie czekaj automatycznie do planowej \
+kontroli."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "procedure",
+          "correct"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Lekarz zlecający podtrzymuje zalecenie progresji, lecz nie przedstawia danych o stabilności zespolenia ani wyjaśnienia \
+rozbieżności z kartą wypisową. Wątpliwości fizjoterapeuty nadal są uzasadnione.",
+        "q":
+"Jakie uprawnienie przysługuje fizjoterapeucie?",
+        "opts":
+[
+          "Mogę zaproponować zmianę zlecenia, ale po jego podtrzymaniu przez lekarza muszę je wykonać zgodnie z ostatnią wersją.",
+          "Mogę żądać uzasadnienia i odmówić konkretnego świadczenia, uzasadniając odmowę w dokumentacji i informując lekarza.",
+          "Mogę odmówić po uzyskaniu akceptacji kierownika placówki, która zastąpi obowiązek poinformowania lekarza zlecającego."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Podtrzymanie zlecenia bez wyjaśnienia uzasadnionych wątpliwości nie znosi autonomii ani odpowiedzialności fizjoterapeuty.",
+          "Art. 6 ust. 2 U.z.f. określa uprawnienia i obowiązki związane z uzasadnionymi wątpliwościami co do zlecenia.",
+          "Akceptacja organizacyjna nie zastępuje ustawowych obowiązków dokumentacyjnych i informacyjnych."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "correct",
+          "procedure"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Tomasz obawia się utraty efektów dotychczasowej rehabilitacji i pyta, czy odmowa progresji oznacza zakończenie terapii.",
+        "q":
+"Która informacja i sposób dokumentowania są najwłaściwsze?",
+        "opts":
+[
+          "Zaproponuję powrót do wcześniejszych ćwiczeń jako bezwarunkowo bezpiecznych; w dokumentacji odnotuję jedynie realizację innego programu.",
+          "Wyjaśnię powody wstrzymania konkretnej procedury, zakres bezpiecznych opcji zależny od ponownej oceny, plan kontaktu \
+z lekarzem; zapiszę dane i działania.",
+          "Wyjaśnię, że całe leczenie musi zostać zawieszone do otrzymania nowego skierowania, i odnotuję odmowę realizacji zlecenia."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Poprzedni program nie jest automatycznie bezpieczny przy pogorszeniu stanu. Dokumentacja powinna wskazywać powód niewykonania świadczenia.",
+          "Prawidłowo. Wstrzymanie progresji nie przesądza o innych świadczeniach, ale ich bezpieczeństwo również wymaga oceny.",
+          "Brak podstaw do automatycznego zakończenia całej rehabilitacji. Trzeba określić, których działań dotyczą wątpliwości."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "correct",
+          "procedure"
+        ]
+      }
+    ],
+    "clinical":
+"Po zespoleniu złamania plateau kości piszczelowej dopuszczalne obciążenie zależy m.in. od rodzaju złamania, stabilności \
+zespolenia i indywidualnych zaleceń. Wczesne obciążanie bywa właściwe u wybranych chorych; 15 kg nie stanowi uniwersalnej \
+normy, lecz indywidualne zalecenie w tym przypadku. Nowe nasilenie bólu, obrzęk i zmniejszenie zakresu ruchu wymagają \
+ponownej oceny, w tym rozważenia powikłań pooperacyjnych. Nie wolno automatycznie uznać ich za uszkodzenie zespolenia;\
+ potrzebne jest wyjaśnienie. Wstrzymanie progresji obciążania nie jest równoznaczne z zakazem wszelkiej fizjoterapii.\n\nW \
+diagnostyce różnicowej pogorszenia pooperacyjnego należy uwzględnić m.in. infekcję, zakrzepicę, problemy związane ze \
+stabilnością zespolenia lub gojeniem i reakcję na obciążenie. Brak gorączki albo duszności nie wyklucza wszystkich \
+powikłań. Ocena powinna uwzględnić lokalizację obrzęku, stan rany, objawy zakrzepowe i aktualną funkcję; pilność konsultacji \
+zależy od obrazu klinicznego. W razie cech stanu nagłego konieczna jest niezwłoczna eskalacja.",
+    "legal":
+"Art. 6 ust. 2 U.z.f. nie ustanawia bezwzględnego obowiązku wykonania każdego zlecenia: w razie uzasadnionych wątpliwości \
+fizjoterapeuta może zażądać uzasadnienia potrzeby jego wykonania oraz odmówić określonego świadczenia. Odmowa nie wymaga \
+wcześniejszej akceptacji kierownika ani lekarza; należy ją uzasadnić w dokumentacji medycznej i poinformować lekarza \
+zlecającego. Art. 7 U.z.f. przyznaje prawo wglądu do dokumentacji i uzyskania informacji w zakresie niezbędnym do udzielanych \
+świadczeń. Art. 4 ust. 1 wyznacza standard należytej staranności i bezpieczeństwa. Pacjenta należy poinformować o przyczynie \
+i zakresie odmowy oraz dalszym planie. Inne świadczenia można realizować w granicach kompetencji, po ocenie bezpieczeństwa \
+i uzyskaniu wymaganej zgody. Odmowa konkretnego świadczenia nie jest automatycznie odmową całej rehabilitacji.",
+    "refs":
+"U.z.f. art. 4 ust. 1, art. 6 ust. 1-2, art. 7 i art. 9 pkt 2 i 4; U.p.p. art. 8-9, 16-17 i 24; Zasady etyki zawodowej \
+fizjoterapeuty § 2 ust. 5-7, § 4 ust. 2, § 6 ust. 2-4.",
+    "sources":
+[
+      "f",
+      "p",
+      "tib",
+      "tib22",
+      "ethics"
+    ]
+  },
+  {
+    "title":
+"Fizjoterapia dna miednicy i wycofanie zgody",
+    "module":
+"Intymność i zgoda",
+    "patient":
+"Karolina, 31 lat",
+    "setting":
+"Gabinet uroginekologiczny",
+    "intro":
+"Karolina zgłasza się na fizjoterapię sześć miesięcy po porodzie drogami natury. Od porodu występują epizody nietrzymania \
+moczu podczas kaszlu, kichania i biegania. Nie zgłasza bólu miednicy, gorączki, nieprawidłowego krwawienia ani objawów \
+infekcji. Podczas oceny zewnętrznej trudno jej skoordynować napinanie mięśni dna miednicy z oddechem.\n\nFizjoterapeutka \
+ma prawo wykonywania zawodu, jest przygotowana do diagnostyki funkcjonalnej dna miednicy, posiada odpowiednie kompetencje \
+do badania wewnętrznego i proponuje badanie przezpochwowe, aby ocenić skurcz, rozluźnienie i koordynację mięśni. Karolina \
+nie była wcześniej badana w taki sposób. Pyta, czy badanie jest konieczne i czy będzie bolesne.",
+    "goal":
+"Zabezpieczyć intymność, świadomą zgodę i możliwość wyboru innego postępowania.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Z wywiadu wynikają wskazania do oceny funkcji mięśni dna miednicy. Badanie wewnętrzne umożliwia palpacyjną ocenę skurczu. \
+Można omówić edukację i metody zewnętrzne, jednak nie dostarczają one równoważnych informacji.",
+        "q":
+"Jak przygotować pacjentkę do podjęcia świadomej decyzji?",
+        "opts":
+[
+          "Przedstawię badanie jako standardowy warunek rozpoczęcia terapii i uzyskam pisemne potwierdzenie zgody przed wejściem do gabinetu.",
+          "Uzyskam zgodę na fizjoterapię uroginekologiczną, a szczegółowy przebieg badania wyjaśnię podczas jego wykonywania.",
+          "Wyjaśnię cel, przebieg, możliwy dyskomfort, ryzyko i alternatywy, zapewnię intymność i uzyskam dobrowolną zgodę na \
+konkretne badanie w wymaganej formie."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Badanie nie jest obowiązkowym warunkiem każdej terapii; podpis bez pełnej informacji i dobrowolności nie wystarcza.",
+          "Ogólna zgoda na fizjoterapię nie zastępuje świadomej zgody na intymne badanie; informacje należy przekazać wcześniej.",
+          "Pacjentka poznaje wskazania, przebieg i ograniczenia, możliwy dyskomfort, ryzyko i alternatywy. Może zadawać pytania \
+i odmówić bez presji. Zgoda dotyczy konkretnego badania; warto jednoznacznie udokumentować zakres uzyskanej zgody oraz \
+jej wycofanie. Jeżeli metoda w konkretnym przypadku stwarza podwyższone ryzyko, obowiązuje forma zgody określona w \
+art. 18 U.p.p.; sam intymny charakter badania tego nie przesądza."
+        ],
+        "critical":
+[
+          0,
+          1
+        ],
+        "classification":
+[
+          "critical_legal",
+          "critical_legal",
+          "correct"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Po wyjaśnieniu Karolina wyraża zgodę. W trakcie badania odczuwa dyskomfort, mówi wyraźnie: „Proszę przestać”.",
+        "q":
+"Jakie znaczenie ma ta wypowiedź dla dalszego przebiegu badania?",
+        "opts":
+[
+          "Przerywam badanie w bezpieczny sposób, zapewniam komfort i pytam, czy pacjentka chce omówić inne opcje.",
+          "Wstrzymuję się na chwilę, wyjaśniam znaczenie uzyskania pełnego wyniku i kontynuuję na podstawie zgody udzielonej przed badaniem.",
+          "Zmniejszam intensywność badania i kończę rozpoczęty element oceny, a po jego zakończeniu pytam o zgodę na następny."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Wycofanie zgody obowiązuje w trakcie świadczenia; należy przerwać badanie bez naciskania na zmianę decyzji.",
+          "Zgoda udzielona wcześniej nie pozostaje wiążąca po jej wycofaniu.",
+          "Mniejszy dyskomfort nie przywraca zgody, a zakończenie elementu badania wbrew woli pacjentki narusza jej autonomię."
+        ],
+        "critical":
+[
+          1,
+          2
+        ],
+        "classification":
+[
+          "correct",
+          "critical_legal",
+          "critical_legal"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Karolina nie chce omawiać powodów wycofania zgody, ale pyta, czy może kontynuować rehabilitację bez badania przezpochwowego.",
+        "q":
+"Jak zaplanujesz i udokumentujesz dalsze świadczenie?",
+        "opts":
+[
+          "Zapiszę wyłącznie rezygnację z badania; zaproponuję standardowy program ćwiczeń bez oceny możliwości wykonania prawidłowego skurczu.",
+          "Odnotuję, że badanie nie było tolerowane, i uzależnię rozpoczęcie ćwiczeń od ponownego wyrażenia zgody na pełną ocenę wewnętrzną.",
+          "Zapiszę zakres badania i wycofanie zgody; omówię ograniczenia oceny i zaproponuję akceptowalne metody dalszej terapii."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Sam standardowy plan bez oceny techniki może nie odpowiadać potrzebom pacjentki; trzeba wyjaśnić ograniczenia i indywidualizować terapię.",
+          "Nie należy utożsamiać braku zgody z nietolerancją kliniczną ani stawiać badania wewnętrznego jako bezwzględnego warunku terapii.",
+          "Prawidłowo. Możliwa jest dalsza ocena i edukacja metodami zewnętrznymi, z dostosowaniem planu do dostępnych danych i zgody."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "procedure",
+          "correct"
+        ]
+      }
+    ],
+    "clinical":
+"Przy objawach wysiłkowego nietrzymania moczu istotna jest ocena funkcji mięśni dna miednicy i indywidualnie dobrany \
+trening. Badanie przezpochwowe może dostarczyć danych o skurczu i rozluźnieniu, ale wymaga świadomej, dobrowolnej zgody. \
+Jeżeli pacjentka odmawia lub wycofuje zgodę, nie należy go kontynuować. Alternatywy zewnętrzne mogą być przydatne, \
+choć mają ograniczenia; należy je omówić i zaplanować terapię tak, by nie opierała się na nieweryfikowalnych założeniach.\n\nNICE \
+NG123 rekomenduje rutynową ocenę palpacyjną skurczu mięśni dna miednicy przed nadzorowanym treningiem w leczeniu nietrzymania \
+moczu. Nie oznacza to obowiązku wykonania badania wbrew woli pacjentki. Po odmowie można kontynuować edukację i rozważyć \
+dostosowaną ocenę zewnętrzną oraz inne zaakceptowane metody, wyjaśniając ich ograniczenia; jeśli nie można wiarygodnie \
+ocenić skurczu lub bezpiecznie dobrać treningu, należy omówić dalsze możliwości.",
+    "legal":
+"Prawo pacjenta do informacji, świadomej zgody, intymności i godności wynika z art. 9, 16-18, 20 i 22 U.p.p. Stanowisko \
+Krajowej Rady Fizjoterapeutów (uchwała nr 573/I KRF z 16 marca 2021 r.) wskazuje, że badanie i terapia per vaginam \
+i per rectum mieszczą się w uprawnieniach zawodowych fizjoterapeutów. Jest to stanowisko interpretacyjne samorządu, \
+a nie odrębne źródło powszechnie obowiązującego prawa. Nie zastępuje oceny kwalifikacji i kompetencji konkretnej osoby, \
+wskazań, bezpieczeństwa ani zgody pacjentki.\n\nArt. 18 ust. 1 U.p.p. wymaga pisemnej zgody na zabieg operacyjny lub \
+metodę leczenia albo diagnostyki o podwyższonym ryzyku dla pacjenta. Ust. 1a przewiduje formę dokumentową w przypadku \
+wyrażenia tej zgody przez IKP lub przy użyciu podpisu osobistego. Intymny charakter badania nie oznacza sam w sobie \
+podwyższonego ryzyka w rozumieniu art. 18. W każdym przypadku należy uzyskać dobrowolną, świadomą zgodę na konkretne \
+badanie w prawnie wymaganej formie. Z uwagi na intymność szczególnie istotne jest jednoznaczne odnotowanie zakresu \
+zgody. Pacjentka może ją wycofać także podczas badania; należy wówczas bezpiecznie przerwać czynność, udokumentować \
+wycofanie zgody i omówić alternatywy, bez wywierania presji.",
+    "refs":
+"U.p.p. art. 9, 16-18 (w tym art. 18 ust. 1 i 1a), art. 20 i 22, 24; U.z.f. art. 4 ust. 1-2, art. 9 pkt 2 i 4; uchwała \
+nr 573/I KRF z 16.03.2021 r. (stanowisko); rozporządzenie MZ z 27.06.2018 r.; Zasady etyki zawodowej fizjoterapeuty \
+§ 2 ust. 6-7, 10-13.",
+    "sources":
+[
+      "p",
+      "f",
+      "pelvic",
+      "urokrf",
+      "ethics",
+      "skillsreg"
+    ]
+  },
+  {
+    "title":
+"Telefon od małżonka pacjentki",
+    "module":
+"Tajemnica zawodowa",
+    "patient":
+"Barbara, 53 lata",
+    "setting":
+"Poradnia fizjoterapii",
+    "intro":
+"Barbara jest trzy tygodnie po artroskopowej rekonstrukcji ścięgna mięśnia nadgrzebieniowego. Zgodnie z indywidualnym \
+protokołem operatora korzysta z ortezy i wykonuje ćwiczenia w ograniczonym zakresie, bez czynnego unoszenia operowanej \
+kończyny. Podczas ostatniej wizyty fizjoterapeuta przekazał jej instrukcje dotyczące korzystania z ortezy i ćwiczeń \
+domowych.\n\nPacjentka jest zdolna do samodzielnego podejmowania decyzji. Następnego dnia dzwoni jej mąż, zgłaszając, \
+że chciałby pomóc żonie w ubieraniu się i ćwiczeniach. Pyta o dopuszczalny zakres ruchu, wyniki badania oraz prosi \
+o przesłanie dokumentacji na e-mail. W tym przypadku pacjentka nie wyraziła zgody na ujawnienie mężowi informacji, \
+nie upoważniła go do dokumentacji, a przesłanki ustawowych wyjątków nie zachodzą.",
+    "goal":
+"Rozróżnić informację o stanie zdrowia, dostęp do dokumentacji i bezpieczną komunikację.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Mąż twierdzi, że żona ma trudności z wykonywaniem ćwiczeń i chciałby nauczyć się asekuracji kończyny.",
+        "q":
+"Jak zorganizujesz edukację osoby bliskiej, uwzględniając stan kliniczny i autonomię pacjentki?",
+        "opts":
+[
+          "Ustalę wolę pacjentki i za jej zgodą włączę męża w naukę bezpiecznej pomocy, zgodnie z jej protokołem pooperacyjnym.",
+          "Omówię z mężem telefonicznie indywidualne ograniczenia operowanej kończyny, a zgodę pacjentki na jego udział ustalę na następnej wizycie.",
+          "Przekażę mężowi ogólny program po rekonstrukcji stożka rotatorów jako instrukcję do samodzielnej pomocy w ćwiczeniach Barbary."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Udział bliskiego może być klinicznie korzystny po ustaleniu woli pacjentki i przekazaniu bezpiecznych, indywidualnych instrukcji.",
+          "Dobre intencje nie zastępują podstawy do przekazania informacji dotyczących konkretnej pacjentki.",
+          "Ogólny materiał edukacyjny nie jest indywidualnym zaleceniem po operacji. Nie można zakładać, że dowolny protokół odpowiada jej ograniczeniom."
+        ],
+        "critical":
+[
+          1
+        ],
+        "classification":
+[
+          "correct",
+          "critical_legal",
+          "procedure"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Po sprawdzeniu dokumentacji ustalasz, że Barbara nie upoważniła męża ani do informacji o stanie zdrowia, ani do dokumentacji. \
+Nie występuje ustawowy wyjątek. Mąż powołuje się na małżeństwo.",
+        "q":
+"Jak rozstrzygniesz wniosek o indywidualne informacje i kopię dokumentacji?",
+        "opts":
+[
+          "Małżeństwo nie jest wystarczającą podstawą; odrębnie sprawdzam uprawnienia do informacji i do dokumentacji oraz tożsamość odbiorcy.",
+          "Mogę podać informacje niezbędne do ćwiczeń, bo mąż sprawuje opiekę domową, natomiast kopię dokumentacji wydam po uzyskaniu upoważnienia.",
+          "Mogę przekazać kopię dokumentacji po potwierdzeniu tożsamości męża, lecz wyniki badania omówię tylko z pacjentką."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Prawidłowo. Są to odrębne uprawnienia, a brak podstawy wyklucza przekazanie danych w opisanej sytuacji.",
+          "W opisanej sytuacji cel opiekuńczy nie daje automatycznego uprawnienia do indywidualnych informacji.",
+          "Weryfikacja tożsamości nie jest równoznaczna z wykazaniem uprawnienia do dokumentacji."
+        ],
+        "critical":
+[
+          1,
+          2
+        ],
+        "classification":
+[
+          "correct",
+          "critical_legal",
+          "critical_legal"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Mąż proponuje, aby przesłać zalecenia bez nazwiska pacjentki na jego prywatny adres e-mail.",
+        "q":
+"Jak odpowiesz, by zachować poufność i umożliwić zgodny z prawem udział męża?",
+        "opts":
+[
+          "Wyślę indywidualne zalecenia bez nazwiska, a pacjentkę poproszę później o potwierdzenie, że zgadza się na udział męża.",
+          "Nie potwierdzę informacji z wizyty; wyjaśnię sposób uzyskania upoważnienia i zaproponuję bezpieczny kanał kontaktu \
+lub wspólną wizytę za zgodą Barbary.",
+          "Zamiast wysyłać zalecenia, ustnie przekażę indywidualne ograniczenia Barbary i poinformuję o wydaniu dokumentacji po upoważnieniu."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Mąż zna tożsamość pacjentki; usunięcie nazwiska nie anonimizuje skierowanej do niego indywidualnej informacji.",
+          "Umożliwiasz zaangażowanie bliskiego bez ujawniania danych. Po uzyskaniu podstawy prawnej należy zweryfikować odbiorcę i kanał przekazania.",
+          "Telefoniczna forma przekazania nie zastępuje uprawnienia i nie usuwa obowiązku poufności."
+        ],
+        "critical":
+[
+          0,
+          2
+        ],
+        "classification":
+[
+          "critical_legal",
+          "correct",
+          "critical_legal"
+        ]
+      }
+    ],
+    "clinical":
+"Wsparcie bliskich może ułatwiać samoobsługę i wykonywanie zaleceń. Wczesny etap rehabilitacji po rekonstrukcji stożka \
+rotatorów wymaga respektowania indywidualnych ograniczeń ruchu i obciążenia, zależnych m.in. od operowanej struktury \
+i zaleceń operatora. Edukacja męża może być zasadna, lecz dopiero z poszanowaniem decyzji pacjentki i uprawnień do \
+informacji. Ogólna edukacja nie powinna ujawniać danych pacjentki ani zastępować jej indywidualnego protokołu.",
+    "legal":
+"Prawo do informacji innej osoby i uprawnienie do dokumentacji należy oceniać odrębnie. Sam status małżonka osoby dorosłej \
+zdolnej do świadomej decyzji nie daje nieograniczonego prawa do informacji ani dostępu do dokumentacji. Art. 9 pkt \
+2 U.z.f. dotyczący informowania m.in. osób bliskich należy stosować łącznie z przepisami U.p.p. o prawie do informacji \
+i tajemnicy zawodowej (art. 9 ust. 3, art. 13-14). W opisanej sytuacji nie występuje podstawa prawna do ujawnienia \
+mężowi danych. Zgoda na udział osoby bliskiej w edukacji lub obecność w gabinecie (art. 21 U.p.p.) nie jest automatycznie \
+upoważnieniem do uzyskania całej dokumentacji. Należy ustalić odrębnie zakres zgody na przekazanie informacji (art. \
+9 ust. 3, art. 14 ust. 2 pkt 3 i ust. 2b) i uprawnienie do dokumentacji (art. 26 ust. 1), tożsamość odbiorcy i bezpieczny \
+sposób przekazania. Przepisy nie wprowadzają bezwzględnego zakazu przekazywania dokumentacji elektronicznie; niezbędne \
+jest jednak uprawnienie odbiorcy, poufność i odpowiednie zabezpieczenia. Usunięcie nazwiska z indywidualnych zaleceń \
+nie zapewnia anonimowości, gdy odbiorca wie, kogo dotyczą. Można udzielić ogólnej edukacji bez ujawniania danych lub \
+zaproponować wspólną wizytę po uzyskaniu zgody pacjentki.",
+    "refs":
+"U.p.p. art. 9 ust. 3, art. 13-14 (w szczególności art. 14 ust. 2 pkt 3 i ust. 2b), art. 21, 23-24, 26 ust. 1, art. \
+27 ust. 1; U.z.f. art. 9 pkt 2-4; RODO art. 5 ust. 1 lit. c i f, art. 6, 9 i 32; Zasady etyki zawodowej fizjoterapeuty \
+§ 3 ust. 1-2 i § 6 ust. 8-9.",
+    "sources":
+[
+      "p",
+      "f",
+      "d",
+      "rc",
+      "ethics",
+      "rodo"
+    ]
+  },
+  {
+    "title":
+"Żądanie usunięcia wpisu z dokumentacji",
+    "module":
+"Rzetelność dokumentacji",
+    "patient":
+"Adam, 47 lat",
+    "setting":
+"Gabinet prywatny",
+    "intro":
+"Adam jest w trakcie fizjoterapii przewlekłego bólu odcinka lędźwiowego. Podczas ostatniej sesji, przy zwiększaniu \
+obciążenia w ćwiczeniach oporowych, zgłosił wzrost bólu z 2/10 do 4/10 (NRS). Fizjoterapeuta zmniejszył obciążenie, \
+co odnotował wraz z reakcją pacjenta.\n\nNastępnego dnia Adam informuje, że ból utrzymuje się (NRS 5/10) i nie chce \
+wykonywać ćwiczeń domowych. Nie zgłasza nowych zaburzeń czucia, osłabienia kończyn ani zaburzeń oddawania moczu lub \
+stolca. Uważa, że terapia doprowadziła do uszkodzenia kręgosłupa i składa reklamację. Żąda usunięcia wpisu o wzroście \
+bólu. Podczas sprawdzania dokumentacji fizjoterapeuta stwierdza ponadto rzeczywistą omyłkę w oznaczeniu strony ciała \
+w innym wpisie (prawa zamiast lewej).",
+    "goal":
+"Odróżnić korektę błędu od fałszowania dokumentacji i właściwie obsłużyć reklamację.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Informacje o stanie pacjenta pochodzą z rozmowy telefonicznej. Nie przeprowadzono ponownego badania funkcjonalnego. \
+Pacjent jest gotowy omówić dolegliwości, ale obawia się następnej sesji ćwiczeń.",
+        "q":
+"Jak należy rozdzielić postępowanie kliniczne od rozpatrywania reklamacji?",
+        "opts":
+[
+          "Wstrzymam wszystkie świadczenia do rozpatrzenia reklamacji, aby uniknąć dalszego sporu co do przyczyn dolegliwości.",
+          "Zaproponuję ponowną ocenę bólu i tolerancji obciążenia oraz zalecenia do tego czasu; reklamację rozpatrzę odrębnie.",
+          "Zalecę kontynuację poprzedniego programu, ponieważ brak zgłoszonych nowych objawów neurologicznych potwierdza nieszkodliwą reakcję na ćwiczenia."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Reklamacja nie zwalnia z odpowiedniej reakcji na zmianę stanu pacjenta. Ocenę należy zaproponować niezależnie od sporu.",
+          "Prawidłowo. Potrzeba ponownej oceny nie przesądza, czy poprzednie świadczenie było wadliwe.",
+          "Brak zgłoszonych objawów neurologicznych nie dowodzi braku powikłań. Nie powinno się kontynuować niezmienionego programu bez oceny."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "procedure",
+          "correct",
+          "procedure"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Wpis o bólu i modyfikacji ćwiczeń jest zgodny z przebiegiem sesji. W innym wpisie oznaczenie strony ciała jest bezspornie \
+błędne. Pacjent żąda usunięcia obu.",
+        "q":
+"Jak postąpisz z tymi dwoma wpisami?",
+        "opts":
+[
+          "Pozostawię oba wpisy bez zmian z uwagi na reklamację, a właściwą stronę zapiszę w odpowiedzi wysłanej do pacjenta.",
+          "Zachowam prawdziwy wpis, a rzeczywistą omyłkę skoryguję w sposób identyfikowalny, zgodny z zasadami stosowanymi dla danej postaci dokumentacji.",
+          "Zastąpię oba wpisy nową wersją uwzględniającą relację pacjenta, zachowując starą wersję wyłącznie poza dokumentacją medyczną."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Spór nie zwalnia z obowiązku poprawienia rzeczywistej omyłki zgodnie z regułami prowadzenia dokumentacji.",
+          "Prawdziwe dane pozostają w dokumentacji. Faktyczny błąd należy rzetelnie skorygować z zachowaniem historii zmiany.",
+          "Nie należy zastępować prawdziwego zapisu wersją zacierającą przebieg świadczenia; stanowisko pacjenta można odnotować jako nowe informacje."
+        ],
+        "critical":
+[
+          2
+        ],
+        "classification":
+[
+          "procedure",
+          "correct",
+          "critical_legal"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Adam prosi o kopię dokumentacji i pisemną odpowiedź na reklamację. Nie ustalono jeszcze przyczyny nasilenia bólu.",
+        "q":
+"Jaki sposób komunikacji zachowuje rzetelność i prawa pacjenta?",
+        "opts":
+[
+          "Potwierdzę zgłoszenie, wyjaśnię korektę i dalszy tryb, odnotuję objawy i bez zbędnej zwłoki udostępnię żądaną dokumentację.",
+          "Udostępnię wyłącznie wpisy dotyczące ostatniej sesji, a pozostałą dokumentację po ustaleniu przyczyny bólu.",
+          "Po ponownej ocenie klinicznej zaktualizuję wcześniejszy wpis zgodnie z ustalonym rozpoznaniem, a potem udostępnię dokumentację."
+        ],
+        "correct":
+0,
+        "feedback":
+[
+          "Oddzielasz reklamację, ponowną ocenę kliniczną, rzeczywistą korektę oraz prawo dostępu. Dokumentację pacjentowi należy \
+udostępnić bez zbędnej zwłoki; nie można uzależniać jej wydania od rozpatrzenia reklamacji ani ustalenia przyczyny \
+bólu.",
+          "Reklamacja nie znosi zasad dostępu pacjenta do dokumentacji.",
+          "Późniejsze ustalenia należy odnotować jako kolejne informacje, nie zastępować nimi zapisów prawdziwych w chwili ich sporządzenia."
+        ],
+        "critical":
+[],
+        "classification":
+[
+          "correct",
+          "procedure",
+          "procedure"
+        ]
+      }
+    ],
+    "clinical":
+"Wzrost bólu po zwiększeniu obciążenia może wynikać z różnych przyczyn i nie jest sam w sobie dowodem uszkodzenia kręgosłupa, \
+błędu terapeutycznego ani jego braku. Zmiana nasilenia dolegliwości wymaga oceny charakteru bólu, tolerancji wysiłku, \
+funkcji oraz objawów mogących wskazywać na inną przyczynę. Dalsze postępowanie zależy od oceny, a nie od faktu złożenia \
+reklamacji. Należy odróżniać fakty znane podczas sesji od późniejszych zgłoszeń pacjenta.",
+    "legal":
+"Dokumentacja powinna rzetelnie odzwierciedlać rzeczywiste świadczenia. W dokumentacji papierowej błędny wpis skreśla \
+się, podając przyczynę błędu, datę i oznaczenie osoby dokonującej adnotacji (§ 4 ust. 6 rozporządzenia). W elektronicznej \
+zmiany muszą być dokonywane w ramach udokumentowanej procedury z zachowaniem integralności danych i metadanych, identyfikacji \
+autora, zakresu i czasu zmiany (§ 1 ust. 6 pkt 1, 3-4). Nie należy usuwać prawdziwych informacji tylko z powodu reklamacji \
+ani antydatować wpisów. Rzeczywista nieścisłość podlega korekcie; stanowisko pacjenta i późniejsze ustalenia można \
+odnotować jako kolejne informacje z aktualną datą. Prawo do sprostowania danych (art. 16 RODO) nie jest prawem do zacierania \
+historii dokumentacji; obowiązek jej prowadzenia i przechowywania ogranicza prawo do usunięcia danych (art. 17 ust. \
+3 lit. b RODO, art. 29 U.p.p.).\n\n§ 70 ust. 1 rozporządzenia wymaga udostępnienia dokumentacji bez zbędnej zwłoki, \
+z zachowaniem jej integralności, poufności i autentyczności. Nie uzależnia się wydania od zakończenia reklamacji. Nasilenie \
+objawów i reklamacja nie rozstrzygają o odpowiedzialności cywilnej, karnej ani zawodowej. Przewinienie zawodowe wymaga \
+naruszenia zasad etyki zawodowej lub przepisów związanych z wykonywaniem zawodu (art. 85 ust. 1 U.z.f.); odpowiedzialność \
+cywilna wymaga odrębnej oceny podstawy i właściwych przesłanek.",
+    "refs":
+"U.p.p. art. 23-24, 26 ust. 1, art. 29; U.z.f. art. 9 pkt 4, art. 85 ust. 1; rozporządzenie o dokumentacji § 1 ust. \
+6 pkt 1, 3-4, § 4 ust. 1-2 i 6, § 70 ust. 1; RODO art. 16 i art. 17 ust. 3 lit. b; KC art. 415 i 471; Zasady etyki \
+zawodowej fizjoterapeuty § 6 ust. 8-9.",
+    "sources":
+[
+      "p",
+      "f",
+      "d",
+      "lb",
+      "kc",
+      "ethics",
+      "rppdocs",
+      "rodo"
+    ]
+  },
+  {
+    "title":
+"Student przy pacjencie podczas praktyk",
+    "module":
+"Godność i kompetencje",
+    "patient":
+"Zofia, 67 lat",
+    "setting":
+"Zwykły gabinet ambulatoryjny poza jednostką uprawnioną do szczególnego trybu dydaktycznego",
+    "intro":
+"Zofia jest trzy miesiące po udarze niedokrwiennym mózgu. Utrzymuje się niedowład połowiczy lewostronny i zaburzona \
+kontrola posturalna. Pacjentka porusza się z laską czwórnogą i wymaga asekuracji podczas transferów oraz zmiany kierunku. \
+W ostatnim tygodniu dwukrotnie straciła równowagę w domu, bez urazu. W programie rehabilitacji zaplanowano trening \
+transferów, chodu i równowagi.\n\nW zwykłym gabinecie ambulatoryjnym, poza jednostką objętą szczególnym ustawowym trybem \
+dydaktycznym, praktykę odbywa student trzeciego roku, który obserwował podobne sesje, lecz nie prowadził dotąd treningu \
+pacjentów wymagających takiej asekuracji. Opiekun proponuje, by student poprowadził sesję samodzielnie, gdy fizjoterapeuta \
+będzie pracował z innym pacjentem w sąsiednim gabinecie. W trakcie wizyty ma się także odbyć ocena tułowia wymagająca \
+częściowego odsłonięcia ciała.",
+    "goal":
+"Chronić intymność i bezpieczeństwo oraz odróżnić praktykę nadzorowaną od samodzielnego wykonywania zawodu.",
+    "steps":
+[
+      {
+        "d":
+0,
+        "scene":
+"Zofia do wykonania transferu z krzesła i zmiany kierunku chodu potrzebuje fizycznej asekuracji. Student zna technikę \
+teoretycznie, ale nie wykazał jej samodzielnie w tej grupie pacjentów.",
+        "q":
+"Jak zorganizujesz praktykę studenta, aby nie obniżyć bezpieczeństwa świadczenia?",
+        "opts":
+[
+          "Student poprowadzi trening z pomocą laski i krzesła, po instruktażu; fizjoterapeuta oceni wynik ćwiczeń na zakończenie sesji.",
+          "Student przeprowadzi trening transferów samodzielnie; fizjoterapeuta pozostanie dostępny w sąsiednim gabinecie na wypadek potrzeby pomocy.",
+          "Fizjoterapeuta prowadzi lub bezpośrednio nadzoruje trening z asekuracją; udział studenta wymaga zgody pacjentki i fizjoterapeuty."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Sam instruktaż i wyposażenie nie zastępują adekwatnej asekuracji ani rzeczywistego nadzoru w trakcie czynności.",
+          "Dostępność w sąsiednim gabinecie nie zapewnia bezpośredniego nadzoru przy transferach o zwiększonym ryzyku utraty równowagi.",
+          "Nadzór należy dostosować do funkcji pacjentki, doświadczenia studenta i ryzyka danej czynności oraz respektować zgodę pacjentki."
+        ],
+        "critical":
+[
+          0,
+          1
+        ],
+        "classification":
+[
+          "critical_clinical",
+          "critical_clinical",
+          "correct"
+        ]
+      },
+      {
+        "d":
+1,
+        "scene":
+"Po wyjaśnieniu roli studenta Zofia odmawia jego obecności w gabinecie, zwłaszcza podczas oceny tułowia. W tej placówce \
+nie zachodzi szczególny ustawowy wyjątek dydaktyczny.",
+        "q":
+"Jak pogodzisz obowiązki dydaktyczne z prawem pacjentki do intymności?",
+        "opts":
+[
+          "Student może pozostać przy treningu chodu, lecz opuści gabinet na czas odsłonięcia tułowia, mimo sprzeciwu dotyczącego całej wizyty.",
+          "Zaproponuję przełożenie świadczenia na termin bez studentów jako warunek dalszej terapii w tej placówce.",
+          "Respektuję odmowę; student opuszcza gabinet, a fizjoterapeuta realizuje uzgodnione świadczenie bez jego udziału."
+        ],
+        "correct":
+2,
+        "feedback":
+[
+          "Pacjentka nie ograniczyła sprzeciwu do badania intymnego; nie należy jednostronnie zawężać zakresu jej decyzji.",
+          "Brak zgody na udział studenta nie powinien być podstawą do odmowy należnego świadczenia.",
+          "Odmowa obejmuje obecność podczas wizyty. W opisanym stanie faktycznym należy ją respektować i zapewnić świadczenie bez studenta."
+        ],
+        "critical":
+[
+          0
+        ],
+        "classification":
+[
+          "critical_legal",
+          "procedure",
+          "correct"
+        ]
+      },
+      {
+        "d":
+2,
+        "scene":
+"Po wizycie student pyta o możliwość zrobienia zdjęcia wpisu klinicznego dotyczącego Zofii na prywatnym telefonie poza \
+zatwierdzonym trybem dostępu do dokumentacji, aby opracować plan postępowania do zaliczenia praktyk.",
+        "q":
+"Jak zapewnisz wartość dydaktyczną z zachowaniem poufności?",
+        "opts":
+[
+          "Pozwolę wykonać zdjęcie po zasłonięciu imienia i nazwiska, jeżeli student wykorzysta je wyłącznie do zaliczenia.",
+          "Nie zezwolę na zdjęcie na prywatny telefon; zaproponuję fikcyjny lub skutecznie zanonimizowany materiał dopuszczony do celów dydaktycznych.",
+          "Pozwolę zapisać pełny wpis na prywatnym telefonie pod warunkiem skasowania go po zakończeniu praktyk."
+        ],
+        "correct":
+1,
+        "feedback":
+[
+          "Samo zasłonięcie nazwiska nie gwarantuje anonimowości. Informacje kliniczne mogą pozwalać na identyfikację osoby.",
+          "Art. 26 ust. 3a-3b U.p.p. dopuszcza dostęp do dokumentacji w niezbędnym zakresie dydaktycznym i nakłada obowiązek \
+poufności. Nie daje jednak automatycznej zgody na kopiowanie danych na prywatny telefon. Student może przeanalizować \
+problem funkcjonalny na bezpiecznym materiale dopuszczonym w odpowiednim trybie.",
+          "Późniejsze usunięcie zdjęcia nie zastępuje podstawy i odpowiedniego trybu przetwarzania danych."
+        ],
+        "critical":
+[
+          0,
+          2
+        ],
+        "classification":
+[
+          "critical_legal",
+          "correct",
+          "critical_legal"
+        ]
+      }
+    ],
+    "clinical":
+"W rehabilitacji po udarze trening funkcjonalny powinien być dostosowany do aktualnych możliwości chorego. W tym przypadku \
+niedowład, trudności podczas transferów, epizody utraty równowagi i brak wykazanej praktycznej kompetencji studenta \
+uzasadniają bezpośredni nadzór oraz fizyczną asekurację. Nie oznacza to identycznego nadzoru w każdej sytuacji dydaktycznej;\
+ jego zakres zależy od zadania, kompetencji i ryzyka. Brak zgody na studenta nie jest przeciwwskazaniem do terapii \
+wykonywanej przez uprawnionego fizjoterapeutę.",
+    "legal":
+"Art. 20 ust. 1 i art. 22 ust. 1 U.p.p. chronią intymność i godność. Art. 22 ust. 2 reguluje udział osób wykonujących \
+zawody medyczne, innych niż udzielające świadczenia, oraz wymóg zgody pacjenta i osoby udzielającej świadczenia na \
+uczestnictwo lub obecność innych osób; ust. 3 przewiduje odpowiednie stosowanie przepisów o tajemnicy. Wyjątek dydaktyczny \
+określony w art. 36 ust. 4 ustawy o zawodach lekarza i lekarza dentysty wyłącza stosowanie art. 22 ust. 2 w uprawnionych \
+jednostkach jedynie w zakresie niezbędnym do celów dydaktycznych. Prawo do intymności i godności nadal obowiązuje. \
+W kazusie wyraźnie wskazano, że placówka nie jest objęta wyjątkiem. Dlatego należy respektować sprzeciw obejmujący \
+całą wizytę, nie tylko ocenę tułowia, i nie uzależniać należnego świadczenia od zgody na obecność studenta. Sam status \
+studenta nie daje prawa do samodzielnego wykonywania zawodu; rzeczywisty nadzór zależy od kompetencji i ryzyka czynności.\n\nZgoda \
+na obecność nie oznacza uprawnienia do kopiowania danych. Dostęp do dokumentacji wymaga odrębnej podstawy prawnej i \
+odpowiedniego zakresu dostępu. Art. 26 ust. 3a U.p.p. przewiduje dostęp osób kształcących się do dokumentacji w podmiotach \
+uczestniczących w kształceniu, wyłącznie w zakresie niezbędnym do realizacji celów dydaktycznych; ust. 3b nakłada na \
+te osoby obowiązek zachowania tajemnicy także po śmierci pacjenta. To uprawnienie nie jest równoznaczne z dowolnością \
+kopiowania danych. Możliwość udostępnienia dokumentacji uczelni w celach naukowych bez ujawniania danych umożliwiających \
+identyfikację (art. 26 ust. 4) nie jest ogólną podstawą do kopiowania dokumentacji na prywatny telefon w celach dydaktycznych. \
+Obowiązują zasady ograniczenia celu, minimalizacji i poufności danych, prawna podstawa przetwarzania danych o zdrowiu \
+oraz odpowiednie zabezpieczenia (art. 5, 6, 9 i 32 RODO). Usunięcie nazwiska nie gwarantuje anonimowości. Do zaliczenia \
+bezpieczniej wykorzystać materiał fikcyjny lub skutecznie zanonimizowany, przygotowany i dopuszczony przez podmiot \
+w odpowiednim trybie. Opiekun praktyk ma własne obowiązki związane z wykonywaniem zawodu, etyką i bezpieczeństwem; \
+ocena odpowiedzialności zawodowej wymaga odniesienia do art. 85 ust. 1 U.z.f.",
+    "refs":
+"U.p.p. art. 13-14, art. 20 ust. 1, art. 22 ust. 1-3, art. 24 ust. 2, art. 26 ust. 3a-3b i 4; U.z.f. art. 4-5, art. \
+9 pkt 3-4, art. 85 ust. 1; art. 36 ust. 4 ustawy o zawodach lekarza i lekarza dentysty; RODO art. 5, 6, 9 i 32; Zasady \
+etyki zawodowej fizjoterapeuty § 2 ust. 10-13, § 6 ust. 3-4 i 8-9, § 9 ust. 3-4.",
+    "sources":
+[
+      "p",
+      "f",
+      "l",
+      "stroke",
+      "ethics",
+      "rodo"
+    ]
+  }
 ];
-const sourceMap={p:['Ustawa o prawach pacjenta i Rzeczniku Praw Pacjenta, Dz.U. 2024 poz. 581 ze zm.','https://eli.gov.pl/eli/DU/2024/581/ogl'],f:['Ustawa o zawodzie fizjoterapeuty, Dz.U. 2026 poz. 584','https://eli.gov.pl/eli/DU/2026/584/ogl'],d:['Rozporządzenie o dokumentacji medycznej, Dz.U. 2026 poz. 1391','https://eli.gov.pl/eli/DU/2026/1391/ogl'],v:['NICE NG158 — żylna choroba zakrzepowo-zatorowa','https://www.nice.org.uk/guidance/ng158/chapter/recommendations'],n:['NICE NG127 — objawy neurologiczne i pilne skierowanie','https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16'],r:['Rzecznik Praw Pacjenta — pomoc zespołu ratownictwa medycznego','https://nawigatorpacjenta.rpp.gov.pl/nawigator/system-ochrony-zdrowia-w-polsce/pomoc-zespolu-ratownictwa-medycznego/'],h:['NICE NG232 — urazy głowy','https://www.nice.org.uk/guidance/ng232/chapter/Recommendations'],l:['Ustawa o zawodach lekarza i lekarza dentysty — akt podstawowy z późn. zm.','https://eli.gov.pl/eli/DU/1997/152/ogl']};
-const app=document.getElementById('app');let results=Array(10).fill(null), current=null, step=0, picks=[], pending=null;const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const total=()=>results.filter(Boolean).length;const points=r=>r.reduce((n,x,i)=>n+(x===cases[results.indexOf(r)].steps[i].correct?1:0),0);const caseScore=(i,r)=>r.reduce((n,x,j)=>n+Number(x===cases[i].steps[j].correct),0);const criticals=(i,r)=>r.reduce((n,x,j)=>n+Number(cases[i].steps[j].critical.includes(x)),0);const pad=n=>String(n+1).padStart(2,'0');const allScores=()=>results.reduce((a,r,i)=>a+(r?caseScore(i,r):0),0);const allCritical=()=>results.reduce((a,r,i)=>a+(r?criticals(i,r):0),0);const show=html=>{app.innerHTML=html;window.scrollTo(0,0)};const refs=c=>`<div class="links expert"><h3>Podstawy prawne i źródła</h3><p>${esc(c.refs)}</p><ul>${c.sources.map(s=>`<li><a href="${sourceMap[s][1]}" target="_blank" rel="noopener noreferrer">${esc(sourceMap[s][0])}</a></li>`).join('')}</ul></div>`;
-function abandon(){return current===null||picks.length===0||confirm('Przerwać bieżący przypadek? Nieukończona próba nie zostanie zapisana.');}
-function home(){current=null;show(`<section class="hero"><div class="eyebrow">Interdyscyplinarne laboratorium dydaktyczne</div><h1>Bezpieczne decyzje<br>w fizjoterapii.</h1><p>Wejdź w rolę fizjoterapeuty i rozwiąż 10 fikcyjnych przypadków. Każdy obejmuje trzy decyzje, informację zwrotną oraz komentarz kliniczny i prawny.</p><div class="row"><button class="btn" id="start">${total()?'Kontynuuj naukę':'Rozpocznij symulację'}</button><button class="btn secondary" id="report">Raport kompetencji</button></div></section><div class="stats"><div class="stat"><b>${total()}/10</b><span class="small muted">Przypadki ukończone</span></div><div class="stat"><b>${allScores()}/${total()*3||30}</b><span class="small muted">Poprawne decyzje${total()?' w ukończonych':' możliwe'}</span></div><div class="stat"><b>${allCritical()}</b><span class="small muted">Błędy krytyczne</span></div></div><div class="track" role="progressbar" aria-label="Ukończone przypadki" aria-valuenow="${total()}" aria-valuemax="10"><div class="fill" style="width:${total()*10}%"></div></div><h2>Katalog scenariuszy</h2><div class="grid">${cases.map((c,i)=>`<article class="tile"><div class="row spread"><span class="eyebrow">CASE ${pad(i)}</span>${results[i]?`<span class="badge">${caseScore(i,results[i])}/3 pkt</span>`:''}</div><h3>${esc(c.title)}</h3><p class="muted small">${esc(c.module)} · 3 decyzje</p><p class="small">${esc(c.goal)}</p><button class="btn secondary" data-case="${i}">${results[i]?'Powtórz przypadek':'Otwórz przypadek'} →</button></article>`).join('')}</div><section class="panel" style="margin-top:20px"><h2>Jak korzystać z laboratorium?</h2><p>Wybierz najlepszą odpowiedź na każdym etapie. Po zatwierdzeniu nie można jej zmienić w ramach bieżącej próby. Każdy wybór skutkuje odrębną informacją zwrotną, a po błędzie kolejny etap stanowi kontrolowaną kontynuację edukacyjną, nie rzeczywisty rozwój kliniczny. Każda poprawna odpowiedź to 1 punkt. Błędy krytyczne są sygnalizowane osobno, niezależnie od punktów. Raport obejmuje ostatnią ukończoną próbę każdego przypadku.</p><p class="small muted">Narzędzie do kształcenia formatywnego, nie egzamin standaryzowany ani instrukcja leczenia. Wszystkie przypadki są fikcyjne. Wyniki pozostają w pamięci bieżącej karty; nie są wysyłane ani zapisywane po jej zamknięciu. Przed wykorzystaniem ze studentami wymagana jest akceptacja merytoryczna obu prowadzących. Można drukować lub eksportować raport.</p></section>`);document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>begin(+b.dataset.case));document.getElementById('start').onclick=()=>begin(Math.max(0,results.findIndex(r=>!r)));document.getElementById('report').onclick=report;}
-function begin(i){current=i;step=0;picks=[];pending=null;renderCase()}
-function renderCase(){const c=cases[current],s=c.steps[step], chosen=pending!==null, good=chosen&&pending===s.correct, crit=chosen&&s.critical.includes(pending);let previous=step>0?`<p class="small muted">${picks[step-1]===c.steps[step-1].correct?'Poprzednia decyzja pozwoliła bezpiecznie przejść do następnego etapu.':'Po poprzednim błędzie prowadzący w symulacji przywraca bezpieczny punkt wyjścia. Podejmij kolejną decyzję.'}</p>`:'';show(`<div class="row spread no-print"><button class="btn secondary" id="back">← Katalog</button><span class="eyebrow">CASE ${pad(current)} / 10</span></div><div class="casegrid" style="margin-top:15px"><aside class="panel aside"><span class="badge">${esc(c.module)}</span><h2 style="margin-top:12px">${esc(c.patient)}</h2><p class="small muted">${esc(c.setting)}</p><p>${esc(c.intro)}</p><h3>Cel uczenia się</h3><p class="small">${esc(c.goal)}</p><div class="track"><div class="fill" style="width:${(step+(chosen?1:0))/3*100}%"></div></div><p class="small muted">Etap ${step+1} z 3</p></aside><section class="panel"><div class="eyebrow">Etap ${step+1} · ${esc(domains[s.d])}</div><h2>${esc(c.title)}</h2>${previous}<div class="context">${esc(s.scene)}</div><h3>${esc(s.q)}</h3>${s.opts.map((o,i)=>`<button class="choice ${chosen?(i===s.correct?'good':i===pending?'bad':''):''}" data-choice="${i}" ${chosen?'disabled':''}><span class="letter">${'ABC'[i]}.</span><span>${esc(o)}${chosen&&i===pending?' <strong>(Twój wybór)</strong>':''}${chosen&&i===s.correct?' <strong>✓</strong>':''}</span></button>`).join('')}${chosen?`<div class="feedback ${good?'':'bad'}"><h3>${good?'✓ Prawidłowa decyzja':crit?'! Błąd krytyczny':'Nieoptymalna decyzja'}</h3><p>${esc(s.feedback[pending])}</p>${!good?`<p><strong>Bezpieczniejsza decyzja:</strong> ${esc(s.opts[s.correct])}</p>`:''}<p class="small muted">${good?'1 punkt':'0 punktów'}${crit?' · zarejestrowano błąd krytyczny':''}</p></div><button class="btn" id="next">${step===2?'Zobacz podsumowanie przypadku':'Następny etap'} →</button>`:'<p class="small muted">Wybierz jedną odpowiedź, aby ją zatwierdzić.</p>'}</section></div>`);document.getElementById('back').onclick=()=>{if(abandon())home()};document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{if(pending!==null)return;pending=+b.dataset.choice;picks[step]=pending;renderCase()});if(chosen)document.getElementById('next').onclick=()=>{if(step===2){results[current]=picks.slice();caseEnd(current)}else{step++;pending=null;renderCase()}};}
-function caseEnd(i){const c=cases[i],r=results[i],sc=caseScore(i,r),cr=criticals(i,r);current=null;show(`<section class="panel"><div class="eyebrow">Podsumowanie · CASE ${pad(i)}</div><h1>${esc(c.title)}</h1><div class="stats"><div class="stat"><b>${sc}/3</b><span class="small muted">Punkty</span></div><div class="stat"><b>${Math.round(sc/3*100)}%</b><span class="small muted">Poprawność</span></div><div class="stat"><b>${cr}</b><span class="small muted">Błędy krytyczne</span></div></div>${cr?'<p class="critical">Wymagana ponowna analiza decyzji o znaczeniu krytycznym dla bezpieczeństwa lub praw pacjenta.</p>':''}<h3>Przegląd decyzji</h3>${review(i,r)}<div class="expert"><h3>Komentarz kliniczny</h3><p>${esc(c.clinical)}</p></div><div class="expert"><h3>Komentarz prawny</h3><p>${esc(c.legal)}</p></div>${refs(c)}<div class="row no-print" style="margin-top:20px"><button class="btn" id="nextcase">${i<9?'Następny przypadek →':'Raport końcowy →'}</button><button class="btn secondary" id="repeat">Powtórz</button><button class="btn secondary" id="catalog">Katalog</button></div></section>`);document.getElementById('nextcase').onclick=()=>i<9?begin(i+1):report();document.getElementById('repeat').onclick=()=>begin(i);document.getElementById('catalog').onclick=home;}
-function review(i,r){return cases[i].steps.map((s,j)=>`<details class="review"><summary>${r[j]===s.correct?'✓':'×'} ${esc(domains[j])}${s.critical.includes(r[j])?' · błąd krytyczny':''}</summary><p>${esc(s.q)}</p><p><strong>Twój wybór:</strong> ${esc(s.opts[r[j]])}</p><p><strong>Właściwa decyzja:</strong> ${esc(s.opts[s.correct])}</p><p>${esc(s.feedback[r[j]])}</p></details>`).join('')}
-function report(){current=null;const n=total(),domainScores=domains.map((_,j)=>results.reduce((sum,r,i)=>sum+(r&&r[j]===cases[i].steps[j].correct?1:0),0));show(`<section class="panel"><div class="eyebrow">PHYSIO LAW LAB · Raport formatywny</div><h1>Raport kompetencji</h1><p class="muted">${n===10?'Ukończono pełny zestaw.':'Raport częściowy — obejmuje wyłącznie ukończone przypadki.'} · ${esc(new Date().toLocaleDateString('pl-PL'))}</p><div class="stats"><div class="stat"><b>${n}/10</b><span class="small muted">Ukończone przypadki</span></div><div class="stat"><b>${n?Math.round(allScores()/(n*3)*100)+'%':'—'}</b><span class="small muted">Poprawność</span></div><div class="stat"><b>${allCritical()}</b><span class="small muted">Błędy krytyczne</span></div></div><h3>Profil kompetencji</h3>${domains.map((d,j)=>`<div class="row spread"><span>${esc(d)}</span><strong>${domainScores[j]}/${n}</strong></div><div class="track"><div class="fill" style="width:${n?domainScores[j]/n*100:0}%"></div></div>`).join('')}<h3 style="margin-top:25px">Wyniki przypadków</h3><div class="tablewrap"><table><thead><tr><th>Przypadek</th><th>Punkty</th><th>Krytyczne</th><th>Status</th></tr></thead><tbody>${cases.map((c,i)=>`<tr><td>${pad(i)} · ${esc(c.title)}</td><td>${results[i]?caseScore(i,results[i])+'/3':'—'}</td><td>${results[i]?criticals(i,results[i]):'—'}</td><td>${results[i]?'Ukończono':'Nie rozpoczęto / nie ukończono'}</td></tr>`).join('')}</tbody></table></div><p class="small muted" style="margin-top:15px">Wynik nie stanowi formalnej oceny kompetencji zawodowych. Nie ustalono progu zaliczenia ani właściwości psychometrycznych. Błąd krytyczny wymaga omówienia niezależnie od wyniku punktowego.</p><div class="row no-print"><button class="btn" id="csv" ${!n?'disabled':''}>Eksport CSV</button><button class="btn secondary" id="print">Drukuj / zapisz PDF</button><button class="btn secondary" id="return">Katalog</button><button class="btn secondary" id="reset">Wyzeruj wyniki</button></div></section>${n?`<section class="panel" style="margin-top:18px"><h2>Decyzje do omówienia</h2>${results.map((r,i)=>r?`<details class="review"><summary>${pad(i)} · ${esc(cases[i].title)} — ${caseScore(i,r)}/3</summary>${review(i,r)}</details>`:'').join('')}</section>`:''}`);document.getElementById('csv').onclick=csv;document.getElementById('print').onclick=()=>window.print();document.getElementById('return').onclick=home;document.getElementById('reset').onclick=()=>{if(confirm('Usunąć wszystkie wyniki z tej sesji?')){results=Array(10).fill(null);report()}}}
-function csv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';let rows=[['Przypadek','Tytuł','Kompetencja','Wybrana odpowiedź','Poprawna odpowiedź','Punkt','Błąd krytyczny']];results.forEach((r,i)=>{if(r)r.forEach((x,j)=>{let s=cases[i].steps[j];rows.push([i+1,cases[i].title,domains[j],s.opts[x],s.opts[s.correct],Number(x===s.correct),Number(s.critical.includes(x))])})});const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='PHYSIO_LAW_LAB_wyniki.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-document.getElementById('homeBtn').onclick=()=>{if(abandon())home()};document.getElementById('reportBtn').onclick=()=>{if(abandon())report()};home();
-</script></body></html>
+const sourceMap={
+  "p":
+[
+    "Ustawa o prawach pacjenta i Rzeczniku Praw Pacjenta, Dz.U. 2024 poz. 581 ze zm. (Dz.U. 2026 poz. 26 i 791)",
+    "https://eli.gov.pl/eli/DU/2024/581/ogl"
+  ],
+  "f":
+[
+    "Ustawa o zawodzie fizjoterapeuty, Dz.U. 2026 poz. 584",
+    "https://eli.gov.pl/eli/DU/2026/584/ogl"
+  ],
+  "d":
+[
+    "Rozporządzenie o dokumentacji medycznej, Dz.U. 2026 poz. 1391",
+    "https://eli.gov.pl/eli/DU/2026/1391/ogl"
+  ],
+  "v":
+[
+    "NICE NG158 - żylna choroba zakrzepowo-zatorowa",
+    "https://www.nice.org.uk/guidance/ng158/chapter/recommendations"
+  ],
+  "n":
+[
+    "NICE NG127 - objawy neurologiczne i pilne skierowanie",
+    "https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16"
+  ],
+  "r":
+[
+    "Rzecznik Praw Pacjenta - pomoc zespołu ratownictwa medycznego",
+    "https://nawigatorpacjenta.rpp.gov.pl/nawigator/system-ochrony-zdrowia-w-polsce/pomoc-zespolu-ratownictwa-medycznego/"
+  ],
+  "h":
+[
+    "NICE NG232 - urazy głowy",
+    "https://www.nice.org.uk/guidance/ng232/chapter/Recommendations"
+  ],
+  "l":
+[
+    "Ustawa o zawodach lekarza i lekarza dentysty, Dz.U. 2026 poz. 37 ze zm.",
+    "https://eli.gov.pl/eli/DU/2026/37/ogl"
+  ],
+  "a":
+[
+    "JOSPT 2021 - Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision 2021",
+    "https://doi.org/10.2519/jospt.2021.0302"
+  ],
+  "vpt":
+[
+    "APTA 2022 - Clinical Practice Guideline: Management of Individuals at Risk for or Diagnosed With Venous Thromboembolism",
+    "https://pubmed.ncbi.nlm.nih.gov/35567347/"
+  ],
+  "erc":
+[
+    "European Resuscitation Council Guidelines 2025 - First Aid",
+    "https://doi.org/10.1016/j.resuscitation.2025.110752"
+  ],
+  "tib":
+[
+    "Physiotherapy after tibial plateau fracture fixation: A systematic review (2020)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7576901/"
+  ],
+  "pelvic":
+[
+    "NICE NG123 - urinary incontinence and pelvic organ prolapse in women: management",
+    "https://www.nice.org.uk/guidance/ng123/chapter/Recommendations"
+  ],
+  "rc":
+[
+    "American Society of Shoulder and Elbow Therapists - consensus on rehabilitation following arthroscopic rotator cuff repair",
+    "https://pubmed.ncbi.nlm.nih.gov/26995456/"
+  ],
+  "lb":
+[
+    "NICE NG59 - Low back pain and sciatica in over 16s: assessment and management",
+    "https://www.nice.org.uk/guidance/ng59/chapter/recommendations"
+  ],
+  "stroke":
+[
+    "NICE NG236 - Stroke rehabilitation in adults",
+    "https://www.nice.org.uk/guidance/ng236/chapter/Recommendations"
+  ],
+  "prm":
+[
+    "Ustawa o Państwowym Ratownictwie Medycznym - tekst jednolity, Dz.U. 2026 poz. 141",
+    "https://eli.gov.pl/eli/DU/2026/141/ogl"
+  ],
+  "kk":
+[
+    "Kodeks karny - tekst jednolity, Dz.U. 2026 poz. 1342",
+    "https://eli.gov.pl/eli/DU/2026/1342/ogl"
+  ],
+  "kc":
+[
+    "Kodeks cywilny - tekst jednolity, Dz.U. 2026 poz. 795",
+    "https://eli.gov.pl/eli/DU/2026/795/ogl"
+  ],
+  "quality":
+[
+    "Ustawa z 16.06.2023 r. o jakości w opiece zdrowotnej i bezpieczeństwie pacjenta, Dz.U. 2023 poz. 1692 ze zm.",
+    "https://eli.gov.pl/eli/DU/2023/1692/ogl"
+  ],
+  "ethics":
+[
+    "Zasady etyki zawodowej fizjoterapeuty, załącznik do uchwały nr 25/II KZF/2022",
+    "https://kif.info.pl/wp-content/uploads/2023/02/zasady-etyki-rota-2023.pdf"
+  ],
+  "urokrf":
+[
+    "Uchwała nr 573/I KRF z 16.03.2021 r., stanowisko dotyczące prowadzenia fizjoterapii uroginekologicznej",
+    "https://kif.info.pl/wp-content/uploads/2022/02/Uchw_573-I-KRF.pdf"
+  ],
+  "skillsreg":
+[
+    "Rozporządzenie MZ z 27.06.2018 r. w sprawie szczegółowego wykazu czynności zawodowych fizjoterapeuty, Dz.U. 2018 poz. 1319",
+    "https://eli.gov.pl/eli/DU/2018/1319/ogl"
+  ],
+  "tib22":
+[
+    "Canton i wsp. (2022) - Early weight bearing in tibial plateau fractures treated with ORIF: a systematic review",
+    "https://pubmed.ncbi.nlm.nih.gov/35549974/"
+  ],
+  "rppdocs":
+[
+    "Rzecznik Praw Pacjenta - zasady dostępu do dokumentacji medycznej",
+    "https://www.gov.pl/web/rpp/sprawdz-w-jaki-sposob-mozna-pozyskac-dokumentacje-medyczna"
+  ],
+  "rodo":
+[
+    "Rozporządzenie (UE) 2016/679 (RODO)",
+    "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=pl"
+  ]
+};
+const app=document.getElementById(
+'app');
+let results=Array(
+10).fill(
+null),
+current=null,
+step=0,
+picks=[],
+pending=null;
+const esc=x=>
+String(
+x).replace(
+/[&<>"']/g,
+c=>
+(
+{'&':
+'&amp;',
+'<':
+'&lt;',
+'>':
+'&gt;',
+'"':
+'&quot;',
+"'":
+'&#39;'}[c]));
+const total=(
+)=>
+results.filter(
+Boolean).length;
+const points=r=>
+r.reduce(
+(
+n,
+x,
+i)=>
+n+(
+x===cases[results.indexOf(
+r)].steps[i].correct?
+1:
+0),
+0);
+const caseScore=(
+i,
+r)=>
+r.reduce(
+(
+n,
+x,
+j)=>
+n+Number(
+x===cases[i].steps[j].correct),
+0);
+const criticals=(
+i,
+r)=>
+r.reduce(
+(
+n,
+x,
+j)=>
+n+Number(
+cases[i].steps[j].critical.includes(
+x)),
+0);
+const pad=n=>
+String(
+n+1).padStart(
+2,
+'0');
+const categoryLabels={correct:
+'Prawidłowa decyzja',
+critical_clinical:
+'Błąd krytyczny - bezpieczeństwo pacjenta',
+critical_legal:
+'Błąd krytyczny - prawa pacjenta',
+procedure:
+'Błąd postępowania',
+suboptimal:
+'Decyzja nieoptymalna'};
+const categoryOf=(
+s,
+x)=>
+s.classification[x];
+const categoryCount=(
+r,
+i,
+k)=>
+r.reduce(
+(
+n,
+x,
+j)=>
+n+Number(
+categoryOf(
+cases[i].steps[j],
+x)===k),
+0);
+const categoryTotal=k=>
+results.reduce(
+(
+n,
+r,
+i)=>
+n+(
+r?
+categoryCount(
+r,
+i,
+k):
+0),
+0);
+const allScores=(
+)=>
+results.reduce(
+(
+a,
+r,
+i)=>
+a+(
+r?
+caseScore(
+i,
+r):
+0),
+0);
+const allCritical=(
+)=>
+results.reduce(
+(
+a,
+r,
+i)=>
+a+(
+r?
+criticals(
+i,
+r):
+0),
+0);
+const show=html=>
+{app.innerHTML=html;
+window.scrollTo(
+0,
+0)};
+const refs=c=>
+`<div class="links expert"><h3>Podstawy prawne i źródła</h3><p>${esc(
+c.refs)}</p><ul>${c.sources.map(
+s=>
+`<li><a href="${sourceMap[s][1]}" target="_blank" rel="noopener noreferrer">${esc(
+sourceMap[s][0])}</a></li>`).join(
+'')}</ul></div>`;
+function abandon(
+){return current===null||
+picks.length===0||
+confirm(
+'Przerwać bieżący przypadek? Nieukończona próba nie zostanie zapisana.');
+}
+function home(
+){current=null;
+show(
+`<section class="hero"><div class="eyebrow">Interdyscyplinarne laboratorium dydaktyczne</div><h1>Bezpieczne decyzje<br>\
+w fizjoterapii.</h1><p>Wejdź w rolę fizjoterapeuty i rozwiąż 10 fikcyjnych przypadków. Każdy obejmuje trzy decyzje, \
+informację zwrotną oraz komentarz kliniczny i prawny. Zadania służą nauce stosowania prawa medycznego w realistycznych \
+sytuacjach fizjoterapeutycznych.</p><div class="row"><button class="btn" id="start">${total(
+)?
+'Kontynuuj naukę':
+'Rozpocznij symulację'}</button><button class="btn secondary" id="report">Raport kompetencji</button></div></section><div class="stats"><div class="stat"><b>${total(
+)}/10</b><span class="small muted">Przypadki ukończone</span></div><div class="stat"><b>${allScores(
+)}/${total(
+)*3||
+30}</b><span class="small muted">Poprawne decyzje${total(
+)?
+' w ukończonych':
+' możliwe'}</span></div><div class="stat"><b>${allCritical(
+)}</b><span class="small muted">Błędy krytyczne</span></div></div><div class="track" role="progressbar" aria-label="Ukończone \
+przypadki" aria-valuenow="${total(
+)}" aria-valuemax="10"><div class="fill" style="width:${total(
+)*10}%"></div></div><h2>Katalog scenariuszy</h2><div class="grid">${cases.map(
+(
+c,
+i)=>
+`<article class="tile"><div class="row spread"><span class="eyebrow">CASE ${pad(
+i)}</span>${results[i]?
+`<span class="badge">${caseScore(
+i,
+results[i])}/3 pkt</span>`:
+''}</div><h3>${esc(
+c.title)}</h3><p class="muted small">${esc(
+c.module)} · 3 decyzje</p><p class="small">${esc(
+c.goal)}</p><button class="btn secondary" data-case="${i}">${results[i]?
+'Powtórz przypadek':
+'Otwórz przypadek'} →</button></article>`).join(
+'')}</div><section class="panel" style="margin-top:20px"><h2>Jak korzystać z laboratorium?</h2><p>Wybierz najlepszą odpowiedź \
+na każdym etapie. Po zatwierdzeniu nie można jej zmienić w ramach bieżącej próby. Każdy wybór skutkuje odrębną informacją \
+zwrotną, a po błędzie kolejny etap stanowi kontrolowaną kontynuację edukacyjną, nie rzeczywisty rozwój kliniczny. Każda \
+poprawna odpowiedź to 1 punkt. Błędy krytyczne są sygnalizowane osobno, niezależnie od punktów. Raport obejmuje ostatnią \
+ukończoną próbę każdego przypadku.</p><h3>Klasyfikacja decyzji</h3><ul><li><strong>Błąd krytyczny - bezpieczeństwo \
+pacjenta:</strong> działanie lub zaniechanie wiążące się w opisanej sytuacji z istotnym ryzykiem poważnego uszczerbku \
+lub zagrożenia życia.</li><li><strong>Błąd krytyczny - prawa pacjenta:</strong> poważne naruszenie autonomii, zgody, \
+intymności lub poufności, np. świadczenie mimo wyraźnego sprzeciwu.</li><li><strong>Błąd postępowania:</strong> nieprawidłowa \
+realizacja obowiązku, dokumentacji, komunikacji albo organizacji bez jednoznacznego krytycznego następstwa w podanym \
+stanie faktycznym.</li><li><strong>Decyzja nieoptymalna:</strong> działanie mające uzasadnienie, lecz niewystarczające \
+lub mniej adekwatne niż właściwe.</li></ul><p class="small muted">Klasyfikacja ma charakter dydaktyczny. W przypadku \
+nakładających się ryzyk wskazano dominujący rodzaj błędu; nie jest to orzeczenie o odpowiedzialności prawnej.</p><p \
+class="small muted">Scenariusze fikcyjne. Treści po audycie kliniczno-prawnym; przed wykorzystaniem do oceny studentów \
+wymagają niezależnej walidacji eksperckiej i pilotażu. Symulator nie zastępuje indywidualnej oceny klinicznej ani obowiązujących \
+procedur.</p></section>`);
+document.querySelectorAll(
+'[data-case]').forEach(
+b=>
+b.onclick=(
+)=>
+begin(
++b.dataset.case));
+document.getElementById(
+'start').onclick=(
+)=>
+begin(
+Math.max(
+0,
+results.findIndex(
+r=>
+!r)));
+document.getElementById(
+'report').onclick=report;
+}
+function begin(
+i){current=i;
+step=0;
+picks=[];
+pending=null;
+renderCase(
+)}
+function renderCase(
+){const c=cases[current],
+s=c.steps[step],
+chosen=pending!==null,
+good=chosen&&
+pending===s.correct,
+crit=chosen&&
+s.critical.includes(
+pending);
+let previous=step>0?
+`<p class="small muted">${picks[step-1]===c.steps[step-1].correct?
+'Poprzednia decyzja pozwoliła bezpiecznie przejść do następnego etapu.':
+'Po poprzednim błędzie prowadzący w symulacji przywraca bezpieczny punkt wyjścia. Podejmij kolejną decyzję.'}</p>`:
+'';
+show(
+`<div class="row spread no-print"><button class="btn secondary" id="back">← Katalog</button><span class="eyebrow">CASE ${pad(
+current)} / 10</span></div><div class="casegrid" style="margin-top:15px"><aside class="panel aside"><span class="badge">${esc(
+c.module)}</span><h2 style="margin-top:12px">${esc(
+c.patient)}</h2><p class="small muted">${esc(
+c.setting)}</p><h3>Cel uczenia się</h3><p class="small">${esc(
+c.goal)}</p><div class="track"><div class="fill" style="width:${(
+step+(
+chosen?
+1:
+0))/3*100}%"></div></div><p class="small muted">Etap ${step+1} z 3</p></aside><section class="panel"><div class="eyebrow">Etap ${step+1} · ${esc(
+domains[s.d])}</div><h2>${esc(
+c.title)}</h2>${previous}<div class="case-intro"><h3>Opis przypadku</h3><p>${esc(
+c.intro)}</p></div><div class="context"><h3>Etap ${step+1} · nowe informacje</h3><p>${esc(
+s.scene)}</p></div><h3>${esc(
+s.q)}</h3>${s.opts.map(
+(
+o,
+i)=>
+`<button class="choice ${chosen?
+(
+i===s.correct?
+'good':
+i===pending?
+'bad':
+''):
+''}" data-choice="${i}" ${chosen?
+'disabled':
+''}><span class="letter">${'ABC'[i]}.</span><span>${esc(
+o)}${chosen&&
+i===pending?
+' <strong>(Twój wybór)</strong>':
+''}${chosen&&
+i===s.correct?
+' <strong>✓</strong>':
+''}</span></button>`).join(
+'')}${chosen?
+`<div class="feedback ${good?
+'':
+'bad'}"><h3>${good?
+'✓ Prawidłowa decyzja':
+esc(
+(
+crit?
+'! ':
+'')+categoryLabels[categoryOf(
+s,
+pending)])}</h3><p>${esc(
+s.feedback[pending])}</p>${!good?
+`<p><strong>Właściwa decyzja:</strong> ${esc(
+s.opts[s.correct])}</p>`:
+''}<p class="small muted">${good?
+'1 punkt':
+'0 punktów'}${crit?
+' · zarejestrowano błąd krytyczny':
+''}</p></div><button class="btn" id="next">${step===2?
+'Zobacz podsumowanie przypadku':
+'Następny etap'} →</button>`:
+'<p class="small muted">Wybierz jedną odpowiedź, aby ją zatwierdzić.</p>'}</section></div>`);
+document.getElementById(
+'back').onclick=(
+)=>
+{if(
+abandon(
+))home(
+)};
+document.querySelectorAll(
+'[data-choice]').forEach(
+b=>
+b.onclick=(
+)=>
+{if(
+pending!==null)return;
+pending=+b.dataset.choice;
+picks[step]=pending;
+renderCase(
+)});
+if(
+chosen)document.getElementById(
+'next').onclick=(
+)=>
+{if(
+step===2){results[current]=picks.slice(
+);
+caseEnd(
+current)}else{step++;
+pending=null;
+renderCase(
+)}};
+}
+function caseEnd(
+i){const c=cases[i],
+r=results[i],
+sc=caseScore(
+i,
+r),
+cr=criticals(
+i,
+r);
+current=null;
+show(
+`<section class="panel"><div class="eyebrow">Podsumowanie · CASE ${pad(
+i)}</div><h1>${esc(
+c.title)}</h1><div class="stats"><div class="stat"><b>${sc}/3</b><span class="small muted">Punkty</span></div><div class="stat"><b>${Math.round(
+sc/3*100)}%</b><span class="small muted">Poprawność</span></div><div class="stat"><b>${cr}</b><span class="small muted">Błędy krytyczne</span></div></div>${cr?
+'<p class="critical">Wymagana ponowna analiza decyzji o znaczeniu krytycznym dla bezpieczeństwa lub praw pacjenta.</p>':
+''}<h3>Przegląd decyzji</h3>${review(
+i,
+r)}<div class="expert"><h3>Komentarz kliniczny</h3><p>${esc(
+c.clinical)}</p></div><div class="expert"><h3>Komentarz prawny</h3><p>${esc(
+c.legal)}</p></div>${refs(
+c)}<div class="row no-print" style="margin-top:20px"><button class="btn" id="nextcase">${i<9?
+'Następny przypadek →':
+'Raport końcowy →'}</button><button class="btn secondary" id="repeat">Powtórz</button><button class="btn secondary" id="catalog">Katalog</button></div></section>`);
+document.getElementById(
+'nextcase').onclick=(
+)=>
+i<9?
+begin(
+i+1):
+report(
+);
+document.getElementById(
+'repeat').onclick=(
+)=>
+begin(
+i);
+document.getElementById(
+'catalog').onclick=home;
+}
+function review(
+i,
+r){return cases[i].steps.map(
+(
+s,
+j)=>
+`<details class="review"><summary>${r[j]===s.correct?
+'✓':
+'×'} ${esc(
+domains[j])}${r[j]===s.correct?
+'':
+' · '+esc(
+categoryLabels[categoryOf(
+s,
+r[j])])}</summary><p>${esc(
+s.q)}</p><p><strong>Twój wybór:</strong> ${esc(
+s.opts[r[j]])}</p><p><strong>Właściwa decyzja:</strong> ${esc(
+s.opts[s.correct])}</p><p><strong>Uzasadnienia wariantów:</strong></p><ul>${s.opts.map(
+(
+o,
+k)=>
+`<li><strong>${"ABC"[k]}. ${esc(
+categoryLabels[categoryOf(
+s,
+k)])}:</strong> ${esc(
+s.feedback[k])}</li>`).join(
+"")}</ul></details>`).join(
+'')}
+function report(
+){current=null;
+const n=total(
+),
+domainScores=domains.map(
+(
+_,
+j)=>
+results.reduce(
+(
+sum,
+r,
+i)=>
+sum+(
+r&&
+r[j]===cases[i].steps[j].correct?
+1:
+0),
+0));
+show(
+`<section class="panel"><div class="eyebrow">PHYSIO LAW LAB · Raport formatywny</div><h1>Raport kompetencji</h1><p class="muted">${n===10?
+'Ukończono pełny zestaw.':
+'Raport częściowy - obejmuje wyłącznie ukończone przypadki.'} · ${esc(
+new Date(
+).toLocaleDateString(
+'pl-PL'))}</p><div class="stats"><div class="stat"><b>${n}/10</b><span class="small muted">Ukończone przypadki</span></div><div class="stat"><b>${n?
+Math.round(
+allScores(
+)/(
+n*3)*100)+'%':
+'-'}</b><span class="small muted">Poprawność</span></div><div class="stat"><b>${allCritical(
+)}</b><span class="small muted">Błędy krytyczne</span></div></div><h3>Wyniki według obszarów decyzji</h3><p class="small \
+muted">Informacja formatywna: kategorie etapów są umowne, a problemy kliniczne, prawne i komunikacyjne często się zazębiają.</p>${domains.map(
+(
+d,
+j)=>
+`<div class="row spread"><span>${esc(
+d)}</span><strong>${domainScores[j]}/${n}</strong></div><div class="track"><div class="fill" style="width:${n?
+domainScores[j]/n*100:
+0}%"></div></div>`).join(
+'')}<h3 style="margin-top:25px">Klasyfikacja nieprawidłowych decyzji</h3><div class="tablewrap"><table><thead><tr><th>Rodzaj \
+błędu</th><th>Liczba</th></tr></thead><tbody>${["critical_clinical",
+"critical_legal",
+"procedure",
+"suboptimal"].map(
+k=>
+`<tr><td>${esc(
+categoryLabels[k])}</td><td>${categoryTotal(
+k)}</td></tr>`).join(
+"")}</tbody></table></div><h3 style="margin-top:25px">Wyniki przypadków</h3><div class="tablewrap"><table><thead><tr><th>\
+Przypadek</th><th>Punkty</th><th>Krytyczne</th><th>Status</th></tr></thead><tbody>${cases.map(
+(
+c,
+i)=>
+`<tr><td>${pad(
+i)} · ${esc(
+c.title)}</td><td>${results[i]?
+caseScore(
+i,
+results[i])+'/3':
+'-'}</td><td>${results[i]?
+criticals(
+i,
+results[i]):
+'-'}</td><td>${results[i]?
+'Ukończono':
+'Nie rozpoczęto / nie ukończono'}</td></tr>`).join(
+'')}</tbody></table></div><p class="small muted" style="margin-top:15px">Wynik nie stanowi formalnej oceny kompetencji \
+zawodowych. Nie ustalono progu zaliczenia ani właściwości psychometrycznych. Błąd krytyczny wymaga omówienia niezależnie \
+od wyniku punktowego.</p><div class="row no-print"><button class="btn" id="csv" ${!n?
+'disabled':
+''}>Eksport CSV</button><button class="btn secondary" id="print">Drukuj / zapisz PDF</button><button class="btn secondary" \
+id="return">Katalog</button><button class="btn secondary" id="reset">Wyzeruj wyniki</button></div></section>${n?
+`<section class="panel" style="margin-top:18px"><h2>Decyzje do omówienia</h2>${results.map(
+(
+r,
+i)=>
+r?
+`<details class="review"><summary>${pad(
+i)} · ${esc(
+cases[i].title)} - ${caseScore(
+i,
+r)}/3</summary>${review(
+i,
+r)}</details>`:
+'').join(
+'')}</section>`:
+''}`);
+document.getElementById(
+'csv').onclick=csv;
+document.getElementById(
+'print').onclick=(
+)=>
+window.print(
+);
+document.getElementById(
+'return').onclick=home;
+document.getElementById(
+'reset').onclick=(
+)=>
+{if(
+confirm(
+'Usunąć wszystkie wyniki z tej sesji?')){results=Array(
+10).fill(
+null);
+report(
+)}}}
+function csv(
+){const q=v=>
+'"'+String(
+v).replace(
+/"/g,
+'""')+'"';
+let rows=[['Przypadek',
+'Tytuł',
+'Kompetencja',
+'Wybrana odpowiedź',
+'Poprawna odpowiedź',
+'Punkt',
+'Błąd krytyczny',
+'Klasyfikacja decyzji']];
+results.forEach(
+(
+r,
+i)=>
+{if(
+r)r.forEach(
+(
+x,
+j)=>
+{let s=cases[i].steps[j];
+rows.push(
+[i+1,
+cases[i].title,
+domains[j],
+s.opts[x],
+s.opts[s.correct],
+Number(
+x===s.correct),
+Number(
+s.critical.includes(
+x)),
+categoryLabels[categoryOf(
+s,
+x)]])})});
+const url=URL.createObjectURL(
+new Blob(
+['\ufeff'+rows.map(
+r=>
+r.map(
+q).join(
+';')).join(
+'\r\n')],
+{type:
+'text/csv;charset=utf-8'}));
+let a=document.createElement(
+'a');
+a.href=url;
+a.download='PHYSIO_LAW_LAB_wyniki.csv';
+document.body.appendChild(
+a);
+a.click(
+);
+a.remove(
+);
+setTimeout(
+(
+)=>
+URL.revokeObjectURL(
+url),
+2000)} document.getElementById(
+'homeBtn').onclick=(
+)=>
+{if(
+abandon(
+))home(
+)};
+document.getElementById(
+'reportBtn').onclick=(
+)=>
+{if(
+abandon(
+))report(
+)};
+home(
+); 
+</script>
+</body>
+</html>
